@@ -3,6 +3,14 @@ import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 
 const dbUrl = process.env.DB_URL;
+const googleClientId = process.env.GOOGLE_CLIENT_ID;
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
+
+if (!googleClientId || !googleClientSecret) {
+  throw new Error(
+    "GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET are missing. Add them to .env and restart the server.",
+  );
+}
 
 if (!dbUrl) {
   throw new Error(
@@ -30,9 +38,16 @@ export const auth = betterAuth({
     enabled: true,
     minPasswordLength: 6,
   },
+  socialProviders: {
+    google: {
+      clientId: googleClientId,
+      clientSecret: googleClientSecret,
+    },
+  },
   user: {
     additionalFields: {
       // "customer" or "vendor". Picked on the sign up form.
+      // Google sign ups send no role, so they fall back to "customer".
       role: {
         type: ["customer", "vendor", "admin"],
         required: true,
