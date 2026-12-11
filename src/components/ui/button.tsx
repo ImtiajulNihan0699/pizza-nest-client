@@ -8,6 +8,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        // PizzaNest brand CTA - the single primary button style shared by the
+        // navbar, the auth pages and the storefront.
+        brand:
+          "bg-linear-to-r from-brand to-ember text-white shadow-lg shadow-brand/25 hover:brightness-110 hover:shadow-xl hover:shadow-brand/35 focus-visible:ring-ember/50",
+        // Quiet companion to brand, for use on dark surfaces.
+        brandGhost:
+          "border-white/20 text-white/85 hover:border-white/40 hover:bg-white/10 hover:text-white focus-visible:ring-ember/50",
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
@@ -30,6 +37,9 @@ const buttonVariants = cva(
         "icon-sm":
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
+        // Taller targets for forms and primary page CTAs.
+        xl: "h-11 gap-2 rounded-xl px-5 text-sm",
+        pill: "h-10 gap-2 rounded-full px-5 text-sm",
       },
     },
     defaultVariants: {

@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 import Logo from "@/components/shared/Logo";
-import { primaryNavLinks, type NavLink } from "@/lib/site";
+import { buttonVariants } from "@/components/ui/button";
+import { primaryNavLinks, routes, type NavLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const isActive = (pathname: string, href: string) => {
@@ -31,7 +32,7 @@ const DesktopLink = ({ link, pathname }: { link: NavLink; pathname: string }) =>
       <span
         aria-hidden="true"
         className={cn(
-          "absolute -bottom-0.5 left-0 h-0.5 rounded-full bg-gradient-to-r from-brand via-ember to-crust transition-all duration-300",
+          "absolute -bottom-0.5 left-0 h-0.5 rounded-full bg-linear-to-r from-brand via-ember to-crust transition-all duration-300",
           active ? "w-full opacity-100" : "w-0 opacity-0",
         )}
       />
@@ -99,14 +100,20 @@ const Navbar = () => {
         {/* Right — auth actions */}
         <div className="hidden items-center justify-end gap-2.5 lg:flex">
           <Link
-            href="/sign-in"
-            className="inline-flex h-10 items-center justify-center rounded-full border border-white/20 px-5 text-sm font-medium text-white/85 transition-colors outline-none hover:border-white/40 hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-ember/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+            href={routes.signIn}
+            className={cn(
+              buttonVariants({ variant: "brandGhost", size: "pill" }),
+              "focus-visible:ring-offset-2 focus-visible:ring-offset-ink",
+            )}
           >
             Sign In
           </Link>
           <Link
-            href="/sign-up"
-            className="inline-flex h-10 items-center justify-center rounded-full bg-gradient-to-r from-brand to-ember px-5 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition-all outline-none hover:shadow-xl hover:shadow-brand/35 hover:brightness-110 focus-visible:ring-2 focus-visible:ring-ember/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:translate-y-px"
+            href={routes.signUp}
+            className={cn(
+              buttonVariants({ variant: "brand", size: "pill" }),
+              "font-semibold focus-visible:ring-offset-2 focus-visible:ring-offset-ink",
+            )}
           >
             Sign Up
           </Link>
@@ -153,14 +160,20 @@ const Navbar = () => {
 
           <div className="grid grid-cols-2 gap-3 pt-3">
             <Link
-              href="/sign-in"
-              className="inline-flex h-11 items-center justify-center rounded-full border border-white/20 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+              href={routes.signIn}
+              className={cn(
+                buttonVariants({ variant: "brandGhost", size: "pill" }),
+                "h-11 w-full",
+              )}
             >
               Sign In
             </Link>
             <Link
-              href="/sign-up"
-              className="inline-flex h-11 items-center justify-center rounded-full bg-gradient-to-r from-brand to-ember text-sm font-semibold text-white shadow-lg shadow-brand/25 transition-all hover:brightness-110"
+              href={routes.signUp}
+              className={cn(
+                buttonVariants({ variant: "brand", size: "pill" }),
+                "h-11 w-full font-semibold",
+              )}
             >
               Sign Up
             </Link>

@@ -1,4 +1,3 @@
-import React from "react";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
@@ -50,7 +49,7 @@ const Footer = async () => {
                       aria-label={`${siteConfig.name} on ${social.label}`}
                       className="inline-flex size-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors outline-none hover:border-ember/60 hover:bg-ember/15 hover:text-crust focus-visible:ring-2 focus-visible:ring-ember/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
                     >
-                      <Icon className="size-[18px]" />
+                      <Icon className="size-4.5" />
                     </a>
                   </li>
                 );

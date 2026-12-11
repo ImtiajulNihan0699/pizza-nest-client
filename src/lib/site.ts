@@ -18,6 +18,19 @@ export const siteConfig = {
   },
 } as const;
 
+/**
+ * Every in-app path in one place. Routes are referenced through this map so a
+ * folder rename only has to be reflected once.
+ */
+export const routes = {
+  home: "/",
+  menu: "/menu",
+  signIn: "/signin",
+  signUp: "/signup",
+  dashboard: "/dashboard",
+  profile: "/dashboard/profile",
+} as const;
+
 export type NavLink = {
   href: string;
   label: string;
@@ -25,8 +38,8 @@ export type NavLink = {
 
 /** Links shown in the centre of the navbar (public, always visible). */
 export const primaryNavLinks: NavLink[] = [
-  { href: "/", label: "Home" },
-  { href: "/menu", label: "Browse Menu" },
+  { href: routes.home, label: "Home" },
+  { href: routes.menu, label: "Browse Menu" },
 ];
 
 /** Footer link columns. */
@@ -34,19 +47,19 @@ export const footerNavGroups: { title: string; links: NavLink[] }[] = [
   {
     title: "Explore",
     links: [
-      { href: "/", label: "Home" },
-      { href: "/menu", label: "Browse Menu" },
-      { href: "/menu?category=classic-pizzas", label: "Classic Pizzas" },
-      { href: "/menu?category=specialty-gourmet", label: "Specialty & Gourmet" },
+      { href: routes.home, label: "Home" },
+      { href: routes.menu, label: "Browse Menu" },
+      { href: `${routes.menu}?category=classic-pizzas`, label: "Classic Pizzas" },
+      { href: `${routes.menu}?category=specialty-gourmet`, label: "Specialty & Gourmet" },
     ],
   },
   {
     title: "Account",
     links: [
-      { href: "/sign-in", label: "Sign In" },
-      { href: "/sign-up", label: "Sign Up" },
-      { href: "/dashboard", label: "Dashboard" },
-      { href: "/dashboard/profile", label: "Profile Settings" },
+      { href: routes.signIn, label: "Sign In" },
+      { href: routes.signUp, label: "Sign Up" },
+      { href: routes.dashboard, label: "Dashboard" },
+      { href: routes.profile, label: "Profile Settings" },
     ],
   },
   {
@@ -54,7 +67,7 @@ export const footerNavGroups: { title: string; links: NavLink[] }[] = [
     links: [
       { href: "/#why-pizzanest", label: "Why PizzaNest" },
       { href: "/#how-it-works", label: "How It Works" },
-      { href: "/sign-up?role=vendor", label: "Become a Vendor" },
+      { href: `${routes.signUp}?role=vendor`, label: "Become a Vendor" },
       { href: "/#faq", label: "Help & FAQ" },
     ],
   },

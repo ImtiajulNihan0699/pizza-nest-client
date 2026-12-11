@@ -1,4 +1,3 @@
-import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -37,10 +36,10 @@ const Logo = ({ eager = false, className }: LogoProps) => {
         height={144}
         loading={eager ? "eager" : "lazy"}
         fetchPriority={eager ? "high" : "auto"}
-        sizes="(min-width: 1024px) 108px, (min-width: 640px) 94px, 82px"
+        sizes="(min-width: 1024px) 108px, 84px"
         className={cn(
-          "h-[54px] w-[81px] object-contain mix-blend-screen transition-transform duration-300",
-          "sm:h-[62px] sm:w-[93px] lg:h-[72px] lg:w-[108px]",
+          "h-14 w-21 object-contain mix-blend-screen transition-transform duration-300",
+          "lg:h-18 lg:w-27",
           "group-hover:scale-[1.04]",
         )}
       />
