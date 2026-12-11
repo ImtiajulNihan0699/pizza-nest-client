@@ -14,9 +14,69 @@ import { toast } from "@/components/ui/toast";
 const SignUp = () => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [image, setImage] = useState<File | null>(null);
+const [imageUrl, setImageUrl] = useState("");
+const [uploading, setUploading] = useState(false);
+
+
+const handleImageUpload = async (file: File) => {
+  setUploading(true);
+
+  try {
+    const formData = new FormData();
+    formData.append("image", file);
+
+    const response = await fetch("/api/upload", {
+      method: "POST",
+      body: formData,
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || "Image upload failed.");
+    }
+
+    setImageUrl(result.imageUrl);
+
+    toast.add({
+      title: "Image uploaded successfully",
+      description: "Your profile image is ready.",
+      type: "success",
+    });
+  } catch (error) {
+    toast.add({
+      title: "Image upload failed",
+      description:
+        error instanceof Error ? error.message : "Please try again.",
+      type: "error",
+    });
+  } finally {
+    setUploading(false);
+  }
+};
+
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (uploading) {
+  toast.add({
+    title: "Please wait",
+    description: "Your profile image is still uploading.",
+    type: "error",
+  });
+  return;
+}
+
+if (image && !imageUrl) {
+  toast.add({
+    title: "Image upload incomplete",
+    description: "Please select your image again or remove it.",
+    type: "error",
+  });
+  return;
+}
 
     const form = new FormData(event.currentTarget);
     const name = String(form.get("name"));
@@ -43,7 +103,13 @@ const SignUp = () => {
     setLoading(true);
 
     try {
-      const result = await signUp.email({ name, email, password, role });
+      const result = await signUp.email({
+  name,
+  email,
+  password,
+  role,
+  image: imageUrl || undefined,
+});
 
       if (result.error) {
         toast.add({
@@ -159,13 +225,23 @@ const SignUp = () => {
           <Label htmlFor="image" className="text-ink">
             Profile Image (optional)
           </Label>
-          <Input
-            id="image"
-            name="image"
-            type="file"
-            accept="image/*"
-            className="h-11 rounded-xl border-ink/15 bg-white py-2.5 text-ink"
-          />
+         <Input
+  id="image"
+  name="image"
+  type="file"
+  accept="image/*"
+  onChange={(event) => {
+    const file = event.target.files?.[0];
+
+    if (file) {
+      setImage(file);
+      setImageUrl("");
+      handleImageUpload(file);
+    }
+  }}
+  disabled={uploading}
+  className="h-11 rounded-xl border-ink/15 bg-white py-2.5 text-ink"
+/>
         </div>
 
         <Button
