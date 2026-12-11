@@ -1,13 +1,82 @@
 "use client";
 
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
+import { signUp } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { toast } from "@/components/ui/toast";
 
 const SignUp = () => {
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const form = new FormData(event.currentTarget);
+    const name = String(form.get("name"));
+    const email = String(form.get("email"));
+    const password = String(form.get("password"));
+    // Only these two are selectable. Anything else becomes "customer",
+    // so nobody can sign themselves up as an admin.
+    const role = form.get("role") === "vendor" ? "vendor" : "customer";
+
+    // Password rules: 6+ characters, one uppercase, one lowercase.
+    const hasUppercase = /[A-Z]/.test(password);
+    const hasLowercase = /[a-z]/.test(password);
+
+    if (password.length < 6 || !hasUppercase || !hasLowercase) {
+      toast.add({
+        title: "Password is too weak",
+        description:
+          "Use at least 6 characters, with one uppercase and one lowercase letter.",
+        type: "error",
+      });
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const result = await signUp.email({ name, email, password, role });
+
+      if (result.error) {
+        toast.add({
+          title: "Could not create your account",
+          description:
+            result.error.message ||
+            `The server returned an error (${result.error.status}). Please try again.`,
+          type: "error",
+        });
+        return;
+      }
+
+      toast.add({
+        title: `Welcome to PizzaNest, ${name}!`,
+        description: "Your account has been created.",
+        type: "success",
+      });
+
+      router.push("/");
+      router.refresh();
+    } catch {
+      // The request never completed, e.g. the server is down or offline.
+      toast.add({
+        title: "Could not reach the server",
+        description: "Check your connection and try again.",
+        type: "error",
+      });
+    } finally {
+      // Always runs, so the button can never stay stuck on "Creating account...".
+      setLoading(false);
+    }
+  };
+
   return (
     <div>
       <h1 className="text-3xl font-bold text-ink">Create your account</h1>
@@ -25,7 +94,7 @@ const SignUp = () => {
         <span className="h-px flex-1 bg-ink/10" />
       </div>
 
-      <form className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-2">
           <Label htmlFor="name" className="text-ink">
             Full Name
@@ -34,6 +103,7 @@ const SignUp = () => {
             id="name"
             name="name"
             type="text"
+            required
             placeholder="Your full name"
             className="h-11 rounded-xl border-ink/15 bg-white text-ink"
           />
@@ -47,6 +117,7 @@ const SignUp = () => {
             id="email"
             name="email"
             type="email"
+            required
             placeholder="you@example.com"
             className="h-11 rounded-xl border-ink/15 bg-white text-ink"
           />
@@ -60,6 +131,7 @@ const SignUp = () => {
             id="password"
             name="password"
             type="password"
+            required
             placeholder="Create a password"
             className="h-11 rounded-xl border-ink/15 bg-white text-ink"
           />
@@ -96,8 +168,12 @@ const SignUp = () => {
           />
         </div>
 
-        <Button type="button" variant="brand" size="xl" className="w-full">
-          Create Account
+        <Button
+          type="submit"
+          className="h-11 w-full rounded-xl bg-linear-to-r from-brand to-ember text-sm font-semibold text-white hover:brightness-110"
+          disabled={loading}
+        >
+          {loading ? "Creating account..." : "Create Account"}
         </Button>
       </form>
 

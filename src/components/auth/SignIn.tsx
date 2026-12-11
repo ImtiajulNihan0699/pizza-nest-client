@@ -1,13 +1,63 @@
 "use client";
 
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { toast } from "@/components/ui/toast";
+import { signIn } from "@/lib/auth-client";
 
 const SignIn = () => {
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setLoading(true);
+
+    const formData = new FormData(event.currentTarget);
+    const email = String(formData.get("email")).trim();
+    const password = String(formData.get("password"));
+
+    try {
+      const result = await signIn.email({ email, password });
+
+      if (result.error) {
+        toast.add({
+          title: "Could not sign in",
+          description:
+            result.error.message ||
+            `The server returned an error (${result.error.status}). Please try again.`,
+          type: "error",
+        });
+        return;
+      }
+
+      toast.add({
+        title: `Welcome back, ${result.data?.user?.name ?? "friend"}!`,
+        description: "You are now signed in.",
+        type: "success",
+      });
+
+      router.push("/");
+      router.refresh();
+    } catch {
+      // The request never completed, e.g. the server is down or offline.
+      toast.add({
+        title: "Could not reach the server",
+        description: "Check your connection and try again.",
+        type: "error",
+      });
+    } finally {
+      // Always runs, so the button can never stay stuck on "Signing in...".
+      setLoading(false);
+    }
+  };
+
   return (
     <div>
       <h1 className="text-3xl font-bold text-ink">Welcome back</h1>
@@ -25,7 +75,7 @@ const SignIn = () => {
         <span className="h-px flex-1 bg-ink/10" />
       </div>
 
-      <form className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-2">
           <Label htmlFor="email" className="text-ink">
             Email
@@ -34,6 +84,7 @@ const SignIn = () => {
             id="email"
             name="email"
             type="email"
+            required
             placeholder="you@example.com"
             className="h-11 rounded-xl border-ink/15 bg-white text-ink"
           />
@@ -47,13 +98,18 @@ const SignIn = () => {
             id="password"
             name="password"
             type="password"
+            required
             placeholder="Enter your password"
             className="h-11 rounded-xl border-ink/15 bg-white text-ink"
           />
         </div>
 
-        <Button type="button" variant="brand" size="xl" className="w-full">
-          Sign In
+        <Button
+          type="submit"
+          disabled={loading}
+          className="h-11 w-full rounded-xl bg-linear-to-r from-brand to-ember text-sm font-semibold text-white hover:brightness-110"
+        >
+          {loading ? "Signing in..." : "Sign In"}
         </Button>
       </form>
 

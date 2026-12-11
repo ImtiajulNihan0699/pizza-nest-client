@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 import Logo from "@/components/shared/Logo";
-import { buttonVariants } from "@/components/ui/button";
 import { primaryNavLinks, routes, type NavLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -101,19 +100,13 @@ const Navbar = () => {
         <div className="hidden items-center justify-end gap-2.5 lg:flex">
           <Link
             href={routes.signIn}
-            className={cn(
-              buttonVariants({ variant: "brandGhost", size: "pill" }),
-              "focus-visible:ring-offset-2 focus-visible:ring-offset-ink",
-            )}
+            className="inline-flex h-10 items-center justify-center rounded-full border border-white/20 px-5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white"
           >
             Sign In
           </Link>
           <Link
             href={routes.signUp}
-            className={cn(
-              buttonVariants({ variant: "brand", size: "pill" }),
-              "font-semibold focus-visible:ring-offset-2 focus-visible:ring-offset-ink",
-            )}
+            className="inline-flex h-10 items-center justify-center rounded-full bg-linear-to-r from-brand to-ember px-5 text-sm font-semibold text-white hover:brightness-110"
           >
             Sign Up
           </Link>
@@ -161,19 +154,13 @@ const Navbar = () => {
           <div className="grid grid-cols-2 gap-3 pt-3">
             <Link
               href={routes.signIn}
-              className={cn(
-                buttonVariants({ variant: "brandGhost", size: "pill" }),
-                "h-11 w-full",
-              )}
+              className="inline-flex h-11 items-center justify-center rounded-full border border-white/20 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white"
             >
               Sign In
             </Link>
             <Link
               href={routes.signUp}
-              className={cn(
-                buttonVariants({ variant: "brand", size: "pill" }),
-                "h-11 w-full font-semibold",
-              )}
+              className="inline-flex h-11 items-center justify-center rounded-full bg-linear-to-r from-brand to-ember text-sm font-semibold text-white hover:brightness-110"
             >
               Sign Up
             </Link>

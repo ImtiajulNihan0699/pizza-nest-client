@@ -2,14 +2,55 @@ import { betterAuth } from "better-auth";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 
-const client = new MongoClient(process.env.DB_URL as string);
-const db = client.db('pizzanestdb');
+const dbUrl = process.env.DB_URL;
+
+if (!dbUrl) {
+  throw new Error(
+    "DB_URL is missing. Add your MongoDB connection string to .env and restart the server.",
+  );
+}
+
+// Next.js reloads this file every time you save in dev. Without this cache we
+// would open a brand new MongoDB connection pool on each reload.
+const globalForMongo = globalThis as unknown as { mongoClient?: MongoClient };
+
+const client = globalForMongo.mongoClient ?? new MongoClient(dbUrl);
+
+if (process.env.NODE_ENV !== "production") {
+  globalForMongo.mongoClient = client;
+}
+
+const db = client.db("pizzanest_app_db");
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, {
     client,
   }),
-   emailAndPassword: { 
-    enabled: true, 
+  emailAndPassword: {
+    enabled: true,
+    minPasswordLength: 6,
+  },
+  user: {
+    additionalFields: {
+      // "customer" or "vendor". Picked on the sign up form.
+      role: {
+        type: ["customer", "vendor", "admin"],
+        required: true,
+        defaultValue: "customer",
+      },
+    },
+  },
+  databaseHooks: {
+    user: {
+      create: {
+        // Anyone can send any role to the sign up API, so never trust it.
+        // Only "vendor" is accepted; everything else becomes "customer".
+        // This is what stops someone signing up as an admin.
+        before: async (user) => {
+          const role = user.role === "vendor" ? "vendor" : "customer";
+          return { data: { ...user, role } };
+        },
+      },
+    },
   },
 });
