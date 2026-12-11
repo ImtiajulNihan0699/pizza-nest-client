@@ -6,6 +6,9 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 import Logo from "@/components/shared/Logo";
+import Signout from "@/components/shared/Signout";
+import UserMenu from "@/components/shared/UserMenu";
+import { useSession } from "@/lib/auth-client";
 import { primaryNavLinks, routes, type NavLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -41,6 +44,9 @@ const DesktopLink = ({ link, pathname }: { link: NavLink; pathname: string }) =>
 
 const Navbar = () => {
   const pathname = usePathname();
+  // useSession keeps the navbar in step with the auth state automatically.
+  const { data: session, isPending } = useSession();
+  const user = session?.user;
   const [open, setOpen] = useState(false);
   const [lastPathname, setLastPathname] = useState(pathname);
 
@@ -96,20 +102,33 @@ const Navbar = () => {
           ))}
         </div>
 
-        {/* Right — auth actions */}
+        {/* Right — account menu when signed in, auth buttons when not */}
         <div className="hidden items-center justify-end gap-2.5 lg:flex">
-          <Link
-            href={routes.signIn}
-            className="inline-flex h-10 items-center justify-center rounded-full border border-white/20 px-5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white"
-          >
-            Sign In
-          </Link>
-          <Link
-            href={routes.signUp}
-            className="inline-flex h-10 items-center justify-center rounded-full bg-linear-to-r from-brand to-ember px-5 text-sm font-semibold text-white hover:brightness-110"
-          >
-            Sign Up
-          </Link>
+          {isPending ? (
+            <div className="size-10 animate-pulse rounded-full bg-white/10" />
+          ) : user ? (
+            <UserMenu
+              name={user.name}
+              email={user.email}
+              image={user.image}
+              role={user.role}
+            />
+          ) : (
+            <>
+              <Link
+                href={routes.signIn}
+                className="inline-flex h-10 items-center justify-center rounded-full border border-white/20 px-5 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white"
+              >
+                Sign In
+              </Link>
+              <Link
+                href={routes.signUp}
+                className="inline-flex h-10 items-center justify-center rounded-full bg-linear-to-r from-brand to-ember px-5 text-sm font-semibold text-white hover:brightness-110"
+              >
+                Sign Up
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Mobile trigger */}
@@ -151,20 +170,44 @@ const Navbar = () => {
             );
           })}
 
-          <div className="grid grid-cols-2 gap-3 pt-3">
-            <Link
-              href={routes.signIn}
-              className="inline-flex h-11 items-center justify-center rounded-full border border-white/20 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white"
-            >
-              Sign In
-            </Link>
-            <Link
-              href={routes.signUp}
-              className="inline-flex h-11 items-center justify-center rounded-full bg-linear-to-r from-brand to-ember text-sm font-semibold text-white hover:brightness-110"
-            >
-              Sign Up
-            </Link>
-          </div>
+          {user ? (
+            <div className="space-y-1 border-t border-white/10 pt-3">
+              <div className="px-4 py-2">
+                <p className="truncate text-sm font-semibold text-white">
+                  {user.name}
+                </p>
+                <p className="truncate text-xs text-white/50">{user.email}</p>
+              </div>
+              <Link
+                href={`/dashboard/${user.role}`}
+                className="block rounded-xl px-4 py-3 text-base font-medium text-white/75 hover:bg-white/5 hover:text-white"
+              >
+                Dashboard
+              </Link>
+              <Link
+                href="/dashboard/profile"
+                className="block rounded-xl px-4 py-3 text-base font-medium text-white/75 hover:bg-white/5 hover:text-white"
+              >
+                Profile Settings
+              </Link>
+              <Signout className="flex w-full items-center gap-2 rounded-xl px-4 py-3 text-base font-medium text-white/75 hover:bg-white/5 hover:text-white" />
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-3 pt-3">
+              <Link
+                href={routes.signIn}
+                className="inline-flex h-11 items-center justify-center rounded-full border border-white/20 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white"
+              >
+                Sign In
+              </Link>
+              <Link
+                href={routes.signUp}
+                className="inline-flex h-11 items-center justify-center rounded-full bg-linear-to-r from-brand to-ember text-sm font-semibold text-white hover:brightness-110"
+              >
+                Sign Up
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </header>
