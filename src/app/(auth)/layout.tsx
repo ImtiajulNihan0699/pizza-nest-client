@@ -30,7 +30,7 @@ const AuthLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className="flex min-h-dvh flex-1 flex-col lg:flex-row">
       {/* Mobile brand bar — the logo needs a dark surface to sit on. */}
-      <div className="flex items-center justify-between border-b border-white/10 bg-ink px-4 py-3 lg:hidden">
+      <div className="flex items-center justify-between border-b border-white/10 bg-shell px-4 py-3 lg:hidden">
         <Logo eager />
         <Link
           href={routes.home}
@@ -42,7 +42,7 @@ const AuthLayout = ({ children }: { children: React.ReactNode }) => {
       </div>
 
       {/* Desktop brand panel */}
-      <aside className="relative isolate hidden shrink-0 overflow-hidden bg-ink lg:flex lg:w-[46%] lg:flex-col lg:justify-between lg:p-12 xl:p-16">
+      <aside className="relative isolate hidden shrink-0 overflow-hidden bg-shell lg:flex lg:w-[46%] lg:flex-col lg:justify-between lg:p-12 xl:p-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_15%_10%,color-mix(in_oklch,var(--brand),transparent_60%),transparent_70%),radial-gradient(60%_50%_at_90%_95%,color-mix(in_oklch,var(--ember),transparent_72%),transparent_70%)]"

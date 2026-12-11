@@ -169,7 +169,7 @@ const SignUp = () => {
             type="text"
             required
             placeholder="Your full name"
-            className="h-11 rounded-xl border-ink/15 bg-white text-ink"
+            className="h-11 rounded-xl border-ink/15 bg-surface text-ink"
           />
         </div>
 
@@ -183,7 +183,7 @@ const SignUp = () => {
             type="email"
             required
             placeholder="you@example.com"
-            className="h-11 rounded-xl border-ink/15 bg-white text-ink"
+            className="h-11 rounded-xl border-ink/15 bg-surface text-ink"
           />
         </div>
 
@@ -197,7 +197,7 @@ const SignUp = () => {
             type="password"
             required
             placeholder="Create a password"
-            className="h-11 rounded-xl border-ink/15 bg-white text-ink"
+            className="h-11 rounded-xl border-ink/15 bg-surface text-ink"
           />
           <p className="text-xs text-ink-muted">
             At least 6 characters, with one uppercase and one lowercase letter.
@@ -212,7 +212,7 @@ const SignUp = () => {
             id="role"
             name="role"
             defaultValue="customer"
-            className="h-11 w-full rounded-xl border border-ink/15 bg-white px-3 text-sm text-ink"
+            className="h-11 w-full rounded-xl border border-ink/15 bg-surface px-3 text-sm text-ink"
           >
             <option value="customer">Customer</option>
             <option value="vendor">Vendor (Restaurant Owner)</option>
@@ -238,7 +238,7 @@ const SignUp = () => {
               }
             }}
             disabled={uploading}
-            className="h-11 rounded-xl border-ink/15 bg-white py-2.5 text-ink"
+            className="h-11 rounded-xl border-ink/15 bg-surface py-2.5 text-ink"
           />
         </div>
 

@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 
 import Logo from "@/components/shared/Logo";
 import Signout from "@/components/shared/Signout";
+import ThemeToggle from "@/components/shared/ThemeToggle";
 import UserMenu from "@/components/shared/UserMenu";
 import { useSession } from "@/lib/auth-client";
 import { primaryNavLinks, routes, type NavLink } from "@/lib/site";
@@ -26,7 +27,7 @@ const DesktopLink = ({ link, pathname }: { link: NavLink; pathname: string }) =>
       aria-current={active ? "page" : undefined}
       className={cn(
         "relative rounded-md px-1 py-2 text-sm font-medium tracking-wide transition-colors outline-none",
-        "focus-visible:ring-2 focus-visible:ring-ember/70 focus-visible:ring-offset-4 focus-visible:ring-offset-ink",
+        "focus-visible:ring-2 focus-visible:ring-ember/70 focus-visible:ring-offset-4 focus-visible:ring-offset-shell",
         active ? "text-crust" : "text-white/70 hover:text-white",
       )}
     >
@@ -79,7 +80,7 @@ const Navbar = () => {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 isolate w-full border-b border-white/10 bg-ink/95 backdrop-blur-md supports-[backdrop-filter]:bg-ink/85">
+    <header className="sticky top-0 z-50 isolate w-full border-b border-white/10 bg-shell/95 backdrop-blur-md supports-[backdrop-filter]:bg-shell/85">
       {/* Warm ember wash so the bar reads as part of the pizza theme. */}
       <div
         aria-hidden="true"
@@ -100,6 +101,14 @@ const Navbar = () => {
           {primaryNavLinks.map((link) => (
             <DesktopLink key={link.href} link={link} pathname={pathname} />
           ))}
+
+          {/* Only for signed-in users, and it points at their own role. */}
+          {user ? (
+            <DesktopLink
+              link={{ href: `/dashboard/${user.role}`, label: "Dashboard" }}
+              pathname={pathname}
+            />
+          ) : null}
         </div>
 
         {/* Right — account menu when signed in, auth buttons when not */}
@@ -138,7 +147,7 @@ const Navbar = () => {
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
-          className="inline-flex size-10 items-center justify-center rounded-full border border-white/15 text-white transition-colors outline-none hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-ember/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ink lg:hidden"
+          className="inline-flex size-10 items-center justify-center rounded-full border border-white/15 text-white transition-colors outline-none hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-ember/70 focus-visible:ring-offset-2 focus-visible:ring-offset-shell lg:hidden"
         >
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
@@ -148,7 +157,7 @@ const Navbar = () => {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="border-t border-white/10 bg-ink lg:hidden"
+        className="border-t border-white/10 bg-shell lg:hidden"
       >
         <div className="mx-auto w-full max-w-7xl space-y-1 px-4 py-4 sm:px-6">
           {primaryNavLinks.map((link) => {
@@ -170,6 +179,21 @@ const Navbar = () => {
             );
           })}
 
+          {/* Same signed-in-only Dashboard link as the desktop bar. */}
+          {user ? (
+            <Link
+              href={`/dashboard/${user.role}`}
+              className={cn(
+                "block rounded-xl px-4 py-3 text-base font-medium transition-colors",
+                isActive(pathname, `/dashboard/${user.role}`)
+                  ? "bg-white/10 text-crust"
+                  : "text-white/75 hover:bg-white/5 hover:text-white",
+              )}
+            >
+              Dashboard
+            </Link>
+          ) : null}
+
           {user ? (
             <div className="space-y-1 border-t border-white/10 pt-3">
               <div className="px-4 py-2">
@@ -179,17 +203,12 @@ const Navbar = () => {
                 <p className="truncate text-xs text-white/50">{user.email}</p>
               </div>
               <Link
-                href={`/dashboard/${user.role}`}
-                className="block rounded-xl px-4 py-3 text-base font-medium text-white/75 hover:bg-white/5 hover:text-white"
-              >
-                Dashboard
-              </Link>
-              <Link
                 href="/dashboard/profile"
                 className="block rounded-xl px-4 py-3 text-base font-medium text-white/75 hover:bg-white/5 hover:text-white"
               >
                 Profile Settings
               </Link>
+              <ThemeToggle className="w-full justify-start border-white/15 px-4 py-3 text-base text-white/75 hover:bg-white/5" />
               <Signout className="flex w-full items-center gap-2 rounded-xl px-4 py-3 text-base font-medium text-white/75 hover:bg-white/5 hover:text-white" />
             </div>
           ) : (

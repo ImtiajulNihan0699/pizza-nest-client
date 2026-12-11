@@ -1,17 +1,20 @@
 "use client";
 
-import Link from "next/link";
-import { LayoutDashboard, UserRound } from "lucide-react";
+import { ArrowLeft, Settings } from "lucide-react";
+import { useState, type FormEvent } from "react";
 
 import Signout from "@/components/shared/Signout";
+import ThemeToggle from "@/components/shared/ThemeToggle";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { toast } from "@/components/ui/toast";
 
 type UserMenuProps = {
   name: string;
@@ -29,9 +32,29 @@ const getInitials = (name: string) => {
 };
 
 const UserMenu = ({ name, email, image, role }: UserMenuProps) => {
+  // false = the profile card, true = the profile settings form.
+  const [showSettings, setShowSettings] = useState(false);
+
+  const handleSave = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    // Saving needs a backend route that does not exist yet, so for now the
+    // form only tells the user that nothing was sent.
+    toast.add({
+      title: "Not saved yet",
+      description: "Updating your profile is not connected to the server yet.",
+      type: "info",
+    });
+  };
+
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
+    <Popover
+      onOpenChange={(open) => {
+        // Always reopen on the profile card, not on the form.
+        if (!open) setShowSettings(false);
+      }}
+    >
+      <PopoverTrigger
         aria-label="Open account menu"
         className="flex items-center gap-2 rounded-full border border-white/20 py-1 pr-3 pl-1 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white"
       >
@@ -42,37 +65,152 @@ const UserMenu = ({ name, email, image, role }: UserMenuProps) => {
           </AvatarFallback>
         </Avatar>
         <span className="hidden max-w-28 truncate sm:inline">{name}</span>
-      </DropdownMenuTrigger>
+      </PopoverTrigger>
 
-      <DropdownMenuContent align="end" className="w-60">
-        {/* Who is signed in */}
-        <div className="px-2 py-2">
-          <p className="truncate text-sm font-semibold">{name}</p>
-          <p className="truncate text-xs text-muted-foreground">{email}</p>
-          <span className="mt-2 inline-block rounded-full bg-brand/10 px-2 py-0.5 text-xs font-medium text-brand capitalize">
-            {role}
-          </span>
-        </div>
+      <PopoverContent
+        align="end"
+        className="max-h-[80vh] w-80 gap-0 overflow-y-auto p-0"
+      >
+        {showSettings ? (
+          <form onSubmit={handleSave} className="p-4">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setShowSettings(false)}
+                aria-label="Back to profile"
+                className="inline-flex size-7 items-center justify-center rounded-lg hover:bg-accent"
+              >
+                <ArrowLeft className="size-4" />
+              </button>
+              <p className="text-sm font-semibold">Profile Settings</p>
+            </div>
 
-        <DropdownMenuSeparator />
+            <div className="mt-4 space-y-3">
+              <div className="space-y-1.5">
+                <Label htmlFor="profile-name" className="text-xs">
+                  Full Name
+                </Label>
+                <Input
+                  id="profile-name"
+                  name="name"
+                  defaultValue={name}
+                  className="h-10"
+                />
+              </div>
 
-        <DropdownMenuItem render={<Link href={`/dashboard/${role}`} />}>
-          <LayoutDashboard className="size-4" />
-          Dashboard
-        </DropdownMenuItem>
+              <div className="space-y-1.5">
+                <Label htmlFor="profile-email" className="text-xs">
+                  Email
+                </Label>
+                <Input
+                  id="profile-email"
+                  name="email"
+                  type="email"
+                  defaultValue={email}
+                  readOnly
+                  className="h-10 text-muted-foreground"
+                />
+              </div>
 
-        <DropdownMenuItem render={<Link href="/dashboard/profile" />}>
-          <UserRound className="size-4" />
-          Profile Settings
-        </DropdownMenuItem>
+              <div className="space-y-1.5">
+                <Label htmlFor="profile-phone" className="text-xs">
+                  Phone
+                </Label>
+                <Input
+                  id="profile-phone"
+                  name="phone"
+                  type="tel"
+                  placeholder="+880 1700-000000"
+                  className="h-10"
+                />
+              </div>
 
-        <DropdownMenuSeparator />
+              <div className="space-y-1.5">
+                <Label htmlFor="profile-address" className="text-xs">
+                  Delivery Address
+                </Label>
+                <Input
+                  id="profile-address"
+                  name="address"
+                  placeholder="House, road, city"
+                  className="h-10"
+                />
+              </div>
 
-        <DropdownMenuItem>
-          <Signout />
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+              <div className="space-y-1.5">
+                <Label htmlFor="profile-image" className="text-xs">
+                  Profile Photo
+                </Label>
+                <Input
+                  id="profile-image"
+                  name="image"
+                  type="file"
+                  accept="image/*"
+                  className="h-10 py-2"
+                />
+              </div>
+            </div>
+
+            {/* Appearance — this part is live. */}
+            <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-border p-3">
+              <div>
+                <p className="text-xs font-semibold">Appearance</p>
+                <p className="text-xs text-muted-foreground">
+                  Switch the site theme
+                </p>
+              </div>
+              <ThemeToggle />
+            </div>
+
+            <Button
+              type="submit"
+              className="mt-4 h-10 w-full rounded-xl bg-linear-to-r from-brand to-ember text-sm font-semibold text-white hover:brightness-110"
+            >
+              Save Changes
+            </Button>
+          </form>
+        ) : (
+          <div className="p-2">
+            {/* Who is signed in */}
+            <div className="flex items-center gap-3 px-2 py-2">
+              <Avatar className="size-10">
+                {image ? <AvatarImage src={image} alt={name} /> : null}
+                <AvatarFallback className="bg-brand text-xs text-white">
+                  {getInitials(name)}
+                </AvatarFallback>
+              </Avatar>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold">{name}</p>
+                <p className="truncate text-xs text-muted-foreground">
+                  {email}
+                </p>
+              </div>
+            </div>
+
+            <div className="px-2 pb-2">
+              <span className="inline-block rounded-full bg-brand/10 px-2 py-0.5 text-xs font-medium text-brand capitalize">
+                {role}
+              </span>
+            </div>
+
+            <div className="my-1 h-px bg-border" />
+
+            <button
+              type="button"
+              onClick={() => setShowSettings(true)}
+              className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-sm hover:bg-accent"
+            >
+              <Settings className="size-4" />
+              Profile Settings
+            </button>
+
+            <div className="my-1 h-px bg-border" />
+
+            <Signout className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-sm hover:bg-accent" />
+          </div>
+        )}
+      </PopoverContent>
+    </Popover>
   );
 };
 

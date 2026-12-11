@@ -45,7 +45,7 @@ const GoogleAuthButton = ({ label }: { label: string }) => {
       type="button"
       onClick={handleClick}
       disabled={loading}
-      className="flex h-11 w-full items-center justify-center gap-3 rounded-xl border border-ink/15 bg-white text-sm font-semibold text-ink hover:bg-ink/5 disabled:opacity-60"
+      className="flex h-11 w-full items-center justify-center gap-3 rounded-xl border border-ink/15 bg-surface text-sm font-semibold text-ink hover:bg-ink/5 disabled:opacity-60"
     >
       <GoogleIcon className="size-5" />
       {loading ? "Redirecting..." : `${label} with Google`}

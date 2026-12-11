@@ -86,7 +86,7 @@ const SignIn = () => {
             type="email"
             required
             placeholder="you@example.com"
-            className="h-11 rounded-xl border-ink/15 bg-white text-ink"
+            className="h-11 rounded-xl border-ink/15 bg-surface text-ink"
           />
         </div>
 
@@ -100,7 +100,7 @@ const SignIn = () => {
             type="password"
             required
             placeholder="Enter your password"
-            className="h-11 rounded-xl border-ink/15 bg-white text-ink"
+            className="h-11 rounded-xl border-ink/15 bg-surface text-ink"
           />
         </div>
 

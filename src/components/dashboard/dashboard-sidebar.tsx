@@ -108,7 +108,7 @@ export function DashboardSidebar() {
   return (
     <Sidebar>
       {/* The logo artwork needs a dark surface to sit on. */}
-      <SidebarHeader className="bg-ink">
+      <SidebarHeader className="bg-shell">
         <Logo />
       </SidebarHeader>
 

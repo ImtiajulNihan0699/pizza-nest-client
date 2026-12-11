@@ -12,6 +12,8 @@
   --color-ember: var(--ember);
   --color-crust: var(--crust);
   --color-cream: var(--cream);
+  --color-surface: var(--surface);
+  --color-shell: var(--shell);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-foreground: var(--foreground);
@@ -91,6 +93,11 @@
   --cream: oklch(0.972 0.019 85);
   --ink: oklch(0.172 0.016 45);
   --ink-muted: oklch(0.58 0.022 55);
+  /* Cards and inputs. White in light mode, dark warm grey in dark mode. */
+  --surface: oklch(1 0 0);
+  /* Navbar, footer and sidebar header. Stays dark in BOTH modes, because the
+     logo is composited with mix-blend-screen and needs a dark surface. */
+  --shell: oklch(0.172 0.016 45);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -102,37 +109,51 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: oklch(0.19 0.013 48);
+  --foreground: oklch(0.96 0.011 85);
+  --card: oklch(0.24 0.015 48);
+  --card-foreground: oklch(0.96 0.011 85);
+  --popover: oklch(0.24 0.015 48);
+  --popover-foreground: oklch(0.96 0.011 85);
+  --primary: oklch(0.96 0.011 85);
+  --primary-foreground: oklch(0.24 0.015 48);
+  --secondary: oklch(0.29 0.017 48);
+  --secondary-foreground: oklch(0.96 0.011 85);
+  --muted: oklch(0.29 0.017 48);
+  --muted-foreground: oklch(0.73 0.02 70);
+  --accent: oklch(0.29 0.017 48);
+  --accent-foreground: oklch(0.96 0.011 85);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
+  --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --ring: oklch(0.6 0.08 50);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+
+  /* PizzaNest palette, dark mode. Same warm hues, flipped lightness, so the
+     site stays red/orange/cream rather than turning plain grey. */
+  --brand: oklch(0.66 0.19 28);
+  --brand-foreground: oklch(0.99 0.01 85);
+  --brand-dark: oklch(0.55 0.2 27.5);
+  --ember: oklch(0.78 0.16 62);
+  --crust: oklch(0.86 0.11 76);
+  /* cream is the page background, ink is the text: both flip over. */
+  --cream: oklch(0.19 0.013 48);
+  --ink: oklch(0.96 0.011 85);
+  --ink-muted: oklch(0.73 0.02 70);
+  --surface: oklch(0.24 0.015 48);
+  --shell: oklch(0.13 0.012 48);
+  --sidebar: oklch(0.22 0.014 48);
+  --sidebar-foreground: oklch(0.96 0.011 85);
+  --sidebar-primary: oklch(0.66 0.19 28);
+  --sidebar-primary-foreground: oklch(0.99 0.01 85);
+  --sidebar-accent: oklch(0.29 0.017 48);
+  --sidebar-accent-foreground: oklch(0.96 0.011 85);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.6 0.08 50);
 }
 
 @layer base {

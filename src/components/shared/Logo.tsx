@@ -25,7 +25,7 @@ const Logo = ({ eager = false, className }: LogoProps) => {
       aria-label={`${siteConfig.name} — home`}
       className={cn(
         "group relative flex shrink-0 items-center rounded-lg outline-none",
-        "focus-visible:ring-2 focus-visible:ring-ember/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ink",
+        "focus-visible:ring-2 focus-visible:ring-ember/70 focus-visible:ring-offset-2 focus-visible:ring-offset-shell",
         className,
       )}
     >

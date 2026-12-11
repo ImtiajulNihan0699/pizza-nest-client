@@ -5,7 +5,7 @@ import type { MenuItem } from "@/lib/api";
 /** One pizza card. Used by the Browse Menu page and the vendor's own list. */
 const MenuItemCard = ({ item }: { item: MenuItem }) => {
   return (
-    <div className="overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-sm transition-shadow hover:shadow-md">
+    <div className="overflow-hidden rounded-2xl border border-ink/10 bg-surface shadow-sm transition-shadow hover:shadow-md">
       <div className="relative h-44 w-full bg-ink/5">
         <Image
           src={item.image}

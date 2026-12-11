@@ -21,7 +21,7 @@ const Footer = async () => {
   const year = await getCurrentYear();
 
   return (
-    <footer className="relative isolate border-t border-white/10 bg-ink text-white/70">
+    <footer className="relative isolate border-t border-white/10 bg-shell text-white/70">
       {/* Warm ember wash, mirroring the navbar. */}
       <div
         aria-hidden="true"
@@ -47,7 +47,7 @@ const Footer = async () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${siteConfig.name} on ${social.label}`}
-                      className="inline-flex size-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors outline-none hover:border-ember/60 hover:bg-ember/15 hover:text-crust focus-visible:ring-2 focus-visible:ring-ember/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+                      className="inline-flex size-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors outline-none hover:border-ember/60 hover:bg-ember/15 hover:text-crust focus-visible:ring-2 focus-visible:ring-ember/70 focus-visible:ring-offset-2 focus-visible:ring-offset-shell"
                     >
                       <Icon className="size-4.5" />
                     </a>

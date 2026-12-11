@@ -169,7 +169,7 @@ const AddItemForm = () => {
 
       <form
         onSubmit={handleSubmit}
-        className="mt-6 rounded-2xl border border-ink/10 bg-white p-5 shadow-sm sm:p-7"
+        className="mt-6 rounded-2xl border border-ink/10 bg-surface p-5 shadow-sm sm:p-7"
       >
         <div className="h-1.5 w-16 rounded-full bg-linear-to-r from-brand to-ember" />
 
@@ -185,7 +185,7 @@ const AddItemForm = () => {
               type="text"
               required
               placeholder="Spicy Chicken Supreme"
-              className="h-11 rounded-xl border-ink/15 bg-white text-ink"
+              className="h-11 rounded-xl border-ink/15 bg-surface text-ink"
             />
           </div>
 
@@ -201,7 +201,7 @@ const AddItemForm = () => {
               step="1"
               required
               placeholder="850"
-              className="h-11 rounded-xl border-ink/15 bg-white text-ink"
+              className="h-11 rounded-xl border-ink/15 bg-surface text-ink"
             />
           </div>
 
@@ -213,7 +213,7 @@ const AddItemForm = () => {
               id="category"
               name="category"
               defaultValue="Classic Pizzas"
-              className="h-11 w-full rounded-xl border border-ink/15 bg-white px-3 text-sm text-ink"
+              className="h-11 w-full rounded-xl border border-ink/15 bg-surface px-3 text-sm text-ink"
             >
               <option value="Classic Pizzas">Classic Pizzas</option>
               <option value="Specialty & Gourmet">Specialty &amp; Gourmet</option>
@@ -233,7 +233,7 @@ const AddItemForm = () => {
               required
               rows={4}
               placeholder="What is on this pizza?"
-              className="w-full rounded-xl border border-ink/15 bg-white p-3 text-sm text-ink"
+              className="w-full rounded-xl border border-ink/15 bg-surface p-3 text-sm text-ink"
             />
           </div>
 
@@ -255,7 +255,7 @@ const AddItemForm = () => {
                 }
               }}
               disabled={uploading}
-              className="h-11 rounded-xl border-ink/15 bg-white py-2.5 text-ink"
+              className="h-11 rounded-xl border-ink/15 bg-surface py-2.5 text-ink"
             />
 
             {uploading && (

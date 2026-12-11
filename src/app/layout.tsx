@@ -22,12 +22,21 @@ export const metadata: Metadata = {
     "Browse local pizzerias, order handcrafted pizzas, sides and drinks, and track every delivery from oven to doorstep.",
 };
 
+// Runs while the browser is still parsing the HTML, so the saved theme is
+// applied before anything is painted. Without it, a dark-mode visitor sees a
+// flash of the light site first. The toggle is in components/shared/ThemeToggle.
+const themeScript = `(function(){try{if(localStorage.getItem("theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}})()`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col">
         {children}
         <Toaster />

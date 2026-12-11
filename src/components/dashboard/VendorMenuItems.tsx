@@ -82,19 +82,19 @@ const VendorMenuItems = () => {
 
       {/* Quick counts, so the page says something useful at a glance. */}
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-ink/10 bg-white p-4 shadow-sm">
+        <div className="rounded-2xl border border-ink/10 bg-surface p-4 shadow-sm">
           <p className="text-xs font-medium uppercase text-ink-muted">Total</p>
           <p className="mt-1 font-heading text-2xl font-bold text-ink">
             {items.length}
           </p>
         </div>
-        <div className="rounded-2xl border border-ink/10 bg-white p-4 shadow-sm">
+        <div className="rounded-2xl border border-ink/10 bg-surface p-4 shadow-sm">
           <p className="text-xs font-medium uppercase text-ink-muted">Pending</p>
           <p className="mt-1 font-heading text-2xl font-bold text-ink">
             {pendingCount}
           </p>
         </div>
-        <div className="rounded-2xl border border-ink/10 bg-white p-4 shadow-sm">
+        <div className="rounded-2xl border border-ink/10 bg-surface p-4 shadow-sm">
           <p className="text-xs font-medium uppercase text-ink-muted">
             Approved
           </p>
@@ -113,7 +113,7 @@ const VendorMenuItems = () => {
       )}
 
       {!loading && items.length === 0 && (
-        <div className="mt-8 rounded-2xl border border-dashed border-ink/20 bg-white p-10 text-center">
+        <div className="mt-8 rounded-2xl border border-dashed border-ink/20 bg-surface p-10 text-center">
           <p className="font-heading text-lg font-semibold text-ink">
             No menu items yet
           </p>
