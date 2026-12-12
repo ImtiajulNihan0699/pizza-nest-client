@@ -53,6 +53,13 @@ export const auth = betterAuth({
         required: true,
         defaultValue: "customer",
       },
+      premium: {
+       type: "boolean",
+       required: false,
+       defaultValue: false,
+       input: false, // security: যাতে কেউ API কল করে নিজেকে premium বানাতে না পারে
+     },
+
     },
   },
   databaseHooks: {

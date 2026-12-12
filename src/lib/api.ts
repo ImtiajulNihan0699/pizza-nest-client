@@ -37,6 +37,39 @@ export async function getAllMenuItems(): Promise<MenuItem[]> {
   return result.data;
 }
 
+/** The vendor's plan, counted on the server so it cannot be faked here. */
+export type VendorSubscription = {
+  premium: boolean;
+  itemCount: number;
+  limit: number;
+  canAddItem: boolean;
+};
+
+/**
+ * Whether this vendor may add another item, and how many they already have.
+ * GET /api/vendor/subscription
+ */
+export async function getVendorSubscription(
+  token: string,
+): Promise<VendorSubscription> {
+  const response = await fetch(`${serverUrl}/api/vendor/subscription`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    cache: "no-store",
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      result.message || result.error || "Could not check your plan.",
+    );
+  }
+
+  return result.data;
+}
+
 /**
  * Only the signed-in vendor's own items, so it needs their session token.
  * GET /api/vendor/menu

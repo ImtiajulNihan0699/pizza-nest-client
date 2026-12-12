@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import AddMenuButton from "@/components/dashboard/AddMenuButton";
 import MenuItemCard from "@/components/menu/MenuItemCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
@@ -72,12 +72,9 @@ const VendorMenuItems = () => {
           </p>
         </div>
 
-        <Link
-          href="/dashboard/vendor/add-item"
-          className="rounded-xl bg-linear-to-r from-brand to-ember px-4 py-2 text-sm font-semibold text-white hover:brightness-110"
-        >
+        <AddMenuButton className="rounded-xl bg-linear-to-r from-brand to-ember px-4 py-2 text-sm font-semibold text-white hover:brightness-110">
           Add New Item
-        </Link>
+        </AddMenuButton>
       </div>
 
       {/* Quick counts, so the page says something useful at a glance. */}
@@ -120,12 +117,9 @@ const VendorMenuItems = () => {
           <p className="mt-2 text-sm text-ink-muted">
             Add your first item and it will show up here.
           </p>
-          <Link
-            href="/dashboard/vendor/add-item"
-            className="mt-5 inline-block rounded-xl bg-linear-to-r from-brand to-ember px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110"
-          >
+          <AddMenuButton className="mt-5 inline-block rounded-xl bg-linear-to-r from-brand to-ember px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110">
             Add Menu Item
-          </Link>
+          </AddMenuButton>
         </div>
       )}
 

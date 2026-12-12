@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,7 @@ import { addMenuItem } from "@/lib/actions";
 import { useSession } from "@/lib/auth-client";
 
 const AddItemForm = () => {
+  const router = useRouter();
   const { data: session, isPending } = useSession();
   // The server needs this token to know which vendor is adding the item.
   const token = session?.session.token;
@@ -103,13 +105,26 @@ const AddItemForm = () => {
     setSaving(true);
 
     try {
-      await addMenuItem(token, {
+      const result = await addMenuItem(token, {
         name: String(form.get("name")),
         description: String(form.get("description")),
         price,
         category: String(form.get("category")),
         image: imageUrl,
       });
+
+      // The server counts the items, so this is what stops a free vendor who
+      // opened this page directly.
+      if (result.upgradeRequired) {
+        toast.add({
+          title: "Free plan limit reached",
+          description: result.message,
+          type: "error",
+        });
+
+        router.push("/dashboard/vendor/subscription");
+        return;
+      }
 
       toast.add({
         title: "Menu item added",

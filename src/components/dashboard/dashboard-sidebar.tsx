@@ -14,6 +14,7 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 
+import AddMenuButton from "@/components/dashboard/AddMenuButton";
 import Logo from "@/components/shared/Logo";
 import Signout from "@/components/shared/Signout";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -136,7 +137,15 @@ export function DashboardSidebar() {
                       <SidebarMenuButton
                         isActive={pathname === item.href}
                         tooltip={item.title}
-                        render={<Link href={item.href} />}
+                        render={
+                          // The add menu row checks the vendor's plan first,
+                          // so it is a button instead of a plain link.
+                          item.href === "/dashboard/vendor/add-item" ? (
+                            <AddMenuButton />
+                          ) : (
+                            <Link href={item.href} />
+                          )
+                        }
                       >
                         <item.icon />
                         <span>{item.title}</span>
