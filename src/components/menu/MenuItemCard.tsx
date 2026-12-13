@@ -1,7 +1,11 @@
 
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 
 import type { MenuItem } from "@/lib/api";
+import EditMenuItemDialog from "./EditMenuItemDialog";
 
 type MenuItemCardProps = {
   item: MenuItem;
@@ -9,6 +13,8 @@ type MenuItemCardProps = {
 };
 
 const MenuItemCard = ({ item, variant }: MenuItemCardProps) => {
+  const [isEditOpen, setIsEditOpen] = useState(false);
+
   return (
     <div className="overflow-hidden rounded-2xl border border-ink/10 bg-surface shadow-sm transition-shadow hover:shadow-md">
       <div className="relative h-44 w-full bg-ink/5">
@@ -48,6 +54,7 @@ const MenuItemCard = ({ item, variant }: MenuItemCardProps) => {
             <>
               <button
                 type="button"
+                onClick={() => setIsEditOpen(true)}
                 className="flex-1 rounded-lg border border-ink/20 px-4 py-2 text-sm font-medium text-ink hover:bg-ink/5"
               >
                 Edit
@@ -70,6 +77,16 @@ const MenuItemCard = ({ item, variant }: MenuItemCardProps) => {
           )}
         </div>
       </div>
+
+      {/* Edit Dialog */}
+      {variant === "vendor" && (
+        <EditMenuItemDialog
+          item={item}
+          open={isEditOpen}
+          onOpenChange={setIsEditOpen}
+          onUpdated={() => window.location.reload()}
+        />
+      )}
     </div>
   );
 };

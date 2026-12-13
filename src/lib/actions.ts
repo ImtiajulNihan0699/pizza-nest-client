@@ -128,3 +128,35 @@ export async function setMenuItemStatus(
     );
   }
 }
+
+
+/**
+ * Updates an existing menu item belonging to the vendor.
+ * PUT /api/vendor/menu/:id
+ */
+export async function updateMenuItem(
+  vendorId: string,
+  itemId: string,
+  item: NewMenuItem,
+): Promise<MenuItem> {
+  const response = await fetch(
+    `${serverUrl}/api/vendor/menu/${itemId}`,
+    {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ ...item, vendorId }),
+    },
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      result.message || result.error || "Could not update the menu item.",
+    );
+  }
+
+  return result.data;
+}
