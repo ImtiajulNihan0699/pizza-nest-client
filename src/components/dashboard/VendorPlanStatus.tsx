@@ -15,16 +15,18 @@ const VendorPlanStatus = () => {
   const { data: session, isPending } = useSession();
   const token = session?.session.token;
   const role = session?.user.role;
+  // TEMPORARY: the server has no authentication, so it needs the vendor id.
+  const userId = session?.user.id;
 
   const [plan, setPlan] = useState<VendorSubscription | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!token) {
+    if (!token || !userId) {
       return;
     }
 
-    getVendorSubscription(token)
+    getVendorSubscription(token, userId)
       .then((data) => setPlan(data))
       .catch((error) => {
         toast.add({
@@ -35,7 +37,7 @@ const VendorPlanStatus = () => {
         });
       })
       .finally(() => setLoading(false));
-  }, [token]);
+  }, [token, userId]);
 
   if (isPending || loading) {
     return <Skeleton className="mx-auto mt-6 h-14 w-full max-w-sm rounded-2xl" />;

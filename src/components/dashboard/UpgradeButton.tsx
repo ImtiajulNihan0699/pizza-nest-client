@@ -18,6 +18,9 @@ import { useSession } from "@/lib/auth-client";
 const UpgradeButton = () => {
   const { data: session } = useSession();
   const token = session?.session.token;
+  // TEMPORARY: the server has no authentication, so it needs these two.
+  const userId = session?.user.id;
+  const email = session?.user.email;
 
   const [premium, setPremium] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -26,21 +29,21 @@ const UpgradeButton = () => {
   // The Premium status is read from the server, never guessed here, so an
   // already subscribed vendor cannot be sent to Stripe to pay a second time.
   useEffect(() => {
-    if (!token) {
+    if (!token || !userId) {
       return;
     }
 
-    getVendorSubscription(token)
+    getVendorSubscription(token, userId)
       .then((plan) => setPremium(plan.premium))
       .catch(() => {
         // The plan line above the cards already reports loading problems, so
         // one failed check does not need a second toast here.
       })
       .finally(() => setLoading(false));
-  }, [token]);
+  }, [token, userId]);
 
   const handleClick = async () => {
-    if (!token) {
+    if (!token || !userId || !email) {
       return;
     }
 
@@ -58,7 +61,7 @@ const UpgradeButton = () => {
     setStarting(true);
 
     try {
-      const url = await startSubscriptionCheckout(token);
+      const url = await startSubscriptionCheckout(token, userId, email);
 
       // A full page move, because Stripe's checkout is not part of this app.
       window.location.href = url;

@@ -12,12 +12,21 @@ const serverUrl = process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000";
  * Stripe wants the vendor sent to. The price lives on the server.
  * POST /api/vendor/subscription/checkout
  */
-export async function startSubscriptionCheckout(token: string): Promise<string> {
+export async function startSubscriptionCheckout(
+  token: string,
+  vendorId: string,
+  email: string,
+): Promise<string> {
   const response = await fetch(`${serverUrl}/api/vendor/subscription/checkout`, {
     method: "POST",
     headers: {
+      "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
     },
+    // TEMPORARY: the server has no authentication right now, so it needs the
+    // vendor id and email in the body. The token is still sent, so restoring
+    // authentication only means deleting these two fields again.
+    body: JSON.stringify({ vendorId, email }),
   });
 
   const result = await response.json();
@@ -53,6 +62,7 @@ export type AddMenuItemResult = {
  */
 export async function addMenuItem(
   token: string,
+  vendorId: string,
   item: NewMenuItem,
 ): Promise<AddMenuItemResult> {
   const response = await fetch(`${serverUrl}/api/vendor/menu`, {
@@ -61,7 +71,9 @@ export async function addMenuItem(
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
     },
-    body: JSON.stringify(item),
+    // TEMPORARY: vendorId travels in the body while the server has no
+    // authentication to read it from the session.
+    body: JSON.stringify({ ...item, vendorId }),
   });
 
   const result = await response.json();
@@ -87,4 +99,32 @@ export async function addMenuItem(
     message: result.message || "",
     item: result.data,
   };
+}
+
+/**
+ * Approves or rejects one menu item. Only an approved item appears on the
+ * public Browse Menu page.
+ * PATCH /api/admin/menu/:id
+ */
+export async function setMenuItemStatus(
+  token: string,
+  itemId: string,
+  status: "approved" | "rejected",
+): Promise<void> {
+  const response = await fetch(`${serverUrl}/api/admin/menu/${itemId}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ status }),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      result.message || result.error || "Could not update the menu item.",
+    );
+  }
 }

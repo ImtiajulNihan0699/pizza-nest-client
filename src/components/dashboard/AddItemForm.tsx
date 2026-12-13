@@ -18,6 +18,8 @@ const AddItemForm = () => {
   // The server needs this token to know which vendor is adding the item.
   const token = session?.session.token;
   const role = session?.user.role;
+  // TEMPORARY: the server has no authentication, so it needs the vendor id.
+  const userId = session?.user.id;
 
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -68,7 +70,7 @@ const AddItemForm = () => {
     // after the first await.
     const formElement = event.currentTarget;
 
-    if (!token) {
+    if (!token || !userId) {
       return;
     }
 
@@ -105,7 +107,7 @@ const AddItemForm = () => {
     setSaving(true);
 
     try {
-      const result = await addMenuItem(token, {
+      const result = await addMenuItem(token, userId, {
         name: String(form.get("name")),
         description: String(form.get("description")),
         price,

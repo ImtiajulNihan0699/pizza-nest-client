@@ -14,17 +14,19 @@ const VendorMenuItems = () => {
   // The server uses this token to return only this vendor's items.
   const token = session?.session.token;
   const role = session?.user.role;
+  // TEMPORARY: the server has no authentication, so it needs the vendor id.
+  const userId = session?.user.id;
 
   const [items, setItems] = useState<MenuItem[]>([]);
   const [loading, setLoading] = useState(true);
 
   // Load the vendor's own items as soon as we have their token.
   useEffect(() => {
-    if (!token) {
+    if (!token || !userId) {
       return;
     }
 
-    getVendorMenuItems(token)
+    getVendorMenuItems(token, userId)
       .then((data) => setItems(data))
       .catch((error) => {
         toast.add({
@@ -35,7 +37,7 @@ const VendorMenuItems = () => {
         });
       })
       .finally(() => setLoading(false));
-  }, [token]);
+  }, [token, userId]);
 
   if (isPending) {
     return <p className="text-sm text-ink-muted">Loading...</p>;

@@ -51,13 +51,20 @@ export type VendorSubscription = {
  */
 export async function getVendorSubscription(
   token: string,
+  vendorId: string,
 ): Promise<VendorSubscription> {
-  const response = await fetch(`${serverUrl}/api/vendor/subscription`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
+  // TEMPORARY: the server has no authentication right now, so it reads the
+  // vendor id from the query string instead of from the session. The token is
+  // still sent, so restoring authentication only means deleting the vendorId.
+  const response = await fetch(
+    `${serverUrl}/api/vendor/subscription?vendorId=${encodeURIComponent(vendorId)}`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      cache: "no-store",
     },
-    cache: "no-store",
-  });
+  );
 
   const result = await response.json();
 
@@ -74,8 +81,52 @@ export async function getVendorSubscription(
  * Only the signed-in vendor's own items, so it needs their session token.
  * GET /api/vendor/menu
  */
-export async function getVendorMenuItems(token: string): Promise<MenuItem[]> {
-  const response = await fetch(`${serverUrl}/api/vendor/menu`, {
+export async function getVendorMenuItems(
+  token: string,
+  vendorId: string,
+): Promise<MenuItem[]> {
+  // TEMPORARY: see getVendorSubscription - the vendor id travels in the query
+  // string while the server has no authentication.
+  const response = await fetch(
+    `${serverUrl}/api/vendor/menu?vendorId=${encodeURIComponent(vendorId)}`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      cache: "no-store",
+    },
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || result.error || "Could not load your menu items.");
+  }
+
+  return result.data;
+}
+
+/**
+ * One registered user, as the admin user table shows them.
+ * premium and image are missing on older accounts, so both are optional.
+ */
+export type AdminUser = {
+  _id: string;
+  name: string;
+  email: string;
+  role: string;
+  premium?: boolean;
+  image?: string;
+  emailVerified: boolean;
+  createdAt: string;
+};
+
+/**
+ * Every registered user. Admin only, so it needs the admin's session token.
+ * GET /api/admin/users
+ */
+export async function getAllUsers(token: string): Promise<AdminUser[]> {
+  const response = await fetch(`${serverUrl}/api/admin/users`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -85,7 +136,29 @@ export async function getVendorMenuItems(token: string): Promise<MenuItem[]> {
   const result = await response.json();
 
   if (!response.ok) {
-    throw new Error(result.message || result.error || "Could not load your menu items.");
+    throw new Error(result.message || result.error || "Could not load the users.");
+  }
+
+  return result.data;
+}
+
+/**
+ * Every menu item from every vendor, pending ones included, for the admin
+ * approval page.
+ * GET /api/admin/menu
+ */
+export async function getMenuItemsForAdmin(token: string): Promise<MenuItem[]> {
+  const response = await fetch(`${serverUrl}/api/admin/menu`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    cache: "no-store",
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || result.error || "Could not load the menu items.");
   }
 
   return result.data;

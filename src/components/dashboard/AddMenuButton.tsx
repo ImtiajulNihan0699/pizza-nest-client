@@ -19,18 +19,20 @@ const AddMenuButton = ({ children, ...props }: ComponentProps<"button">) => {
   const router = useRouter();
   const { data: session } = useSession();
   const token = session?.session.token;
+  // TEMPORARY: the server has no authentication, so it needs the vendor id.
+  const userId = session?.user.id;
 
   const [checking, setChecking] = useState(false);
 
   const handleClick = async () => {
-    if (!token) {
+    if (!token || !userId) {
       return;
     }
 
     setChecking(true);
 
     try {
-      const plan = await getVendorSubscription(token);
+      const plan = await getVendorSubscription(token, userId);
 
       if (plan.canAddItem) {
         router.push("/dashboard/vendor/add-item");

@@ -15,6 +15,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { toast } from "@/components/ui/toast";
+import { authClient } from "@/lib/auth-client";
 
 type UserMenuProps = {
   name: string;
@@ -35,16 +36,78 @@ const UserMenu = ({ name, email, image, role }: UserMenuProps) => {
   // false = the profile card, true = the profile settings form.
   const [showSettings, setShowSettings] = useState(false);
 
-  const handleSave = (event: FormEvent<HTMLFormElement>) => {
+  const [saving, setSaving] = useState(false);
+
+  // Uploads the chosen photo to ImgBB, then saves the name and the photo URL
+  // on the user with Better Auth. Phone and address are not saved: they are
+  // not fields on the user yet.
+  const handleSave = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    // Saving needs a backend route that does not exist yet, so for now the
-    // form only tells the user that nothing was sent.
-    toast.add({
-      title: "Not saved yet",
-      description: "Updating your profile is not connected to the server yet.",
-      type: "info",
-    });
+    const form = new FormData(event.currentTarget);
+    const newName = String(form.get("name") ?? "").trim();
+    const file = form.get("image");
+
+    if (!newName) {
+      toast.add({
+        title: "Name is required",
+        description: "Please enter your full name.",
+        type: "error",
+      });
+
+      return;
+    }
+
+    setSaving(true);
+
+    try {
+      // Keep the current picture unless a new file was chosen.
+      let imageUrl = image ?? undefined;
+
+      if (file instanceof File && file.size > 0) {
+        const uploadData = new FormData();
+        uploadData.append("image", file);
+
+        const uploadResponse = await fetch("/api/upload", {
+          method: "POST",
+          body: uploadData,
+        });
+
+        const uploadResult = await uploadResponse.json();
+
+        if (!uploadResponse.ok) {
+          throw new Error(uploadResult.message || "Image upload failed.");
+        }
+
+        imageUrl = uploadResult.imageUrl;
+      }
+
+      const { error } = await authClient.updateUser({
+        name: newName,
+        image: imageUrl,
+      });
+
+      if (error) {
+        throw new Error(error.message || "Could not save your profile.");
+      }
+
+      toast.add({
+        title: "Profile saved",
+        description: "Your name and photo are up to date.",
+        type: "success",
+      });
+
+      setShowSettings(false);
+    } catch (error) {
+      toast.add({
+        title: "Could not save your profile",
+        description:
+          error instanceof Error ? error.message : "Please try again.",
+        type: "error",
+      });
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -164,9 +227,10 @@ const UserMenu = ({ name, email, image, role }: UserMenuProps) => {
 
             <Button
               type="submit"
-              className="mt-4 h-10 w-full rounded-xl bg-linear-to-r from-brand to-ember text-sm font-semibold text-white hover:brightness-110"
+              disabled={saving}
+              className="mt-4 h-10 w-full rounded-xl bg-linear-to-r from-brand to-ember text-sm font-semibold text-white hover:brightness-110 disabled:opacity-70"
             >
-              Save Changes
+              {saving ? "Saving..." : "Save Changes"}
             </Button>
           </form>
         ) : (
