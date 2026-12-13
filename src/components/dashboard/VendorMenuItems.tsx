@@ -60,7 +60,9 @@ const VendorMenuItems = () => {
   }
 
   const pendingCount = items.filter((item) => item.status === "pending").length;
-  const approvedCount = items.filter((item) => item.status === "approved").length;
+  const approvedCount = items.filter(
+    (item) => item.status === "approved",
+  ).length;
 
   return (
     <div className="mx-auto w-full max-w-7xl">
@@ -88,7 +90,9 @@ const VendorMenuItems = () => {
           </p>
         </div>
         <div className="rounded-2xl border border-ink/10 bg-surface p-4 shadow-sm">
-          <p className="text-xs font-medium uppercase text-ink-muted">Pending</p>
+          <p className="text-xs font-medium uppercase text-ink-muted">
+            Pending
+          </p>
           <p className="mt-1 font-heading text-2xl font-bold text-ink">
             {pendingCount}
           </p>
@@ -127,7 +131,7 @@ const VendorMenuItems = () => {
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
         {items.map((item) => (
-          <MenuItemCard key={item._id} item={item} />
+          <MenuItemCard key={item._id} item={item} variant="vendor" />
         ))}
       </div>
     </div>

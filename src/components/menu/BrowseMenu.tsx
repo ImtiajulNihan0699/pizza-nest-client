@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
@@ -26,11 +25,11 @@ const BrowseMenu = () => {
   const category = searchParams.get("category") || "All";
 
   const [searchInput, setSearchInput] = useState(
-  () => searchParams.get("search") || "",);
+    () => searchParams.get("search") || "",
+  );
   const [items, setItems] = useState<MenuItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
 
   // Fetch menu items whenever search or category changes.
   useEffect(() => {
@@ -68,10 +67,9 @@ const BrowseMenu = () => {
 
     // replace, not push: typing a search would otherwise add one browser
     // history entry per letter.
-    router.replace(
-      queryString ? `/menu?${queryString}` : "/menu",
-      { scroll: false },
-    );
+    router.replace(queryString ? `/menu?${queryString}` : "/menu", {
+      scroll: false,
+    });
   };
 
   // Typing only keeps the text in state. The search itself runs on submit,
@@ -120,9 +118,7 @@ const BrowseMenu = () => {
 
       {/* Category filters */}
       <div className="mt-6">
-        <p className="mb-3 text-sm font-semibold text-ink">
-          Categories
-        </p>
+        <p className="mb-3 text-sm font-semibold text-ink">Categories</p>
 
         <div className="flex flex-wrap gap-3">
           {categories.map((item) => (
@@ -159,17 +155,11 @@ const BrowseMenu = () => {
 
       {/* Loading state */}
       {loading && (
-        <p className="mt-8 text-sm text-ink-muted">
-          Loading menu...
-        </p>
+        <p className="mt-8 text-sm text-ink-muted">Loading menu...</p>
       )}
 
       {/* Error state */}
-      {error && (
-        <p className="mt-8 text-sm text-brand">
-          {error}
-        </p>
-      )}
+      {error && <p className="mt-8 text-sm text-brand">{error}</p>}
 
       {/* Empty state */}
       {!loading && !error && items.length === 0 && (
@@ -182,7 +172,7 @@ const BrowseMenu = () => {
       {!loading && !error && items.length > 0 && (
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
-            <MenuItemCard key={item._id} item={item} />
+            <MenuItemCard key={item._id} item={item} variant="customer" />
           ))}
         </div>
       )}

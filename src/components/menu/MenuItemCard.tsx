@@ -1,9 +1,14 @@
+
 import Image from "next/image";
 
 import type { MenuItem } from "@/lib/api";
 
-/** One pizza card. Used by the Browse Menu page and the vendor's own list. */
-const MenuItemCard = ({ item }: { item: MenuItem }) => {
+type MenuItemCardProps = {
+  item: MenuItem;
+  variant: "customer" | "vendor";
+};
+
+const MenuItemCard = ({ item, variant }: MenuItemCardProps) => {
   return (
     <div className="overflow-hidden rounded-2xl border border-ink/10 bg-surface shadow-sm transition-shadow hover:shadow-md">
       <div className="relative h-44 w-full bg-ink/5">
@@ -21,6 +26,7 @@ const MenuItemCard = ({ item }: { item: MenuItem }) => {
           <h3 className="font-heading text-lg font-semibold text-ink">
             {item.name}
           </h3>
+
           <span className="shrink-0 rounded-full bg-brand/10 px-3 py-1 text-sm font-semibold text-brand">
             ৳{item.price}
           </span>
@@ -34,6 +40,34 @@ const MenuItemCard = ({ item }: { item: MenuItem }) => {
           <span>{item.category}</span>
           <span>·</span>
           <span className="capitalize">{item.status}</span>
+        </div>
+
+        {/* Conditional actions */}
+        <div className="mt-4 flex gap-2">
+          {variant === "vendor" ? (
+            <>
+              <button
+                type="button"
+                className="flex-1 rounded-lg border border-ink/20 px-4 py-2 text-sm font-medium text-ink hover:bg-ink/5"
+              >
+                Edit
+              </button>
+
+              <button
+                type="button"
+                className="flex-1 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+              >
+                Delete
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              className="w-full rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+            >
+              See Details
+            </button>
+          )}
         </div>
       </div>
     </div>
