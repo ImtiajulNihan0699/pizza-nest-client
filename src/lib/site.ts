@@ -49,8 +49,16 @@ export const footerNavGroups: { title: string; links: NavLink[] }[] = [
     links: [
       { href: routes.home, label: "Home" },
       { href: routes.menu, label: "Browse Menu" },
-      { href: `${routes.menu}?category=classic-pizzas`, label: "Classic Pizzas" },
-      { href: `${routes.menu}?category=specialty-gourmet`, label: "Specialty & Gourmet" },
+      // The category has to be the saved value, not a slug, and encoded so
+      // the "&" in "Specialty & Gourmet" does not cut the query string short.
+      {
+        href: `${routes.menu}?category=${encodeURIComponent("Classic Pizzas")}`,
+        label: "Classic Pizzas",
+      },
+      {
+        href: `${routes.menu}?category=${encodeURIComponent("Specialty & Gourmet")}`,
+        label: "Specialty & Gourmet",
+      },
     ],
   },
   {

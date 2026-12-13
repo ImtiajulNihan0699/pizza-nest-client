@@ -23,10 +23,27 @@ export type MenuItem = {
  * Every item from every vendor. Used by the public Browse Menu page.
  * GET /api/customer/menu
  */
-export async function getAllMenuItems(): Promise<MenuItem[]> {
-  const response = await fetch(`${serverUrl}/api/customer/menu`, {
-    cache: "no-store",
-  });
+
+export async function getAllMenuItems(
+  search = "",
+  category = "",
+): Promise<MenuItem[]> {
+  const params = new URLSearchParams();
+
+  if (search.trim()) {
+    params.set("search", search.trim());
+  }
+
+  if (category && category !== "All") {
+    params.set("category", category);
+  }
+
+  const response = await fetch(
+    `${serverUrl}/api/customer/menu?${params.toString()}`,
+    {
+      cache: "no-store",
+    },
+  );
 
   const result = await response.json();
 
@@ -36,6 +53,7 @@ export async function getAllMenuItems(): Promise<MenuItem[]> {
 
   return result.data;
 }
+
 
 /** The vendor's plan, counted on the server so it cannot be faked here. */
 export type VendorSubscription = {
