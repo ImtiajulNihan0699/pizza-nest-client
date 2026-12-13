@@ -234,3 +234,55 @@ export async function createCustomerOrder(itemId: string) {
 },
   };
 }
+
+
+/**
+ * Approves a pending customer order.
+ */
+export async function approveCustomerOrder(
+  vendorId: string,
+  orderId: string,
+): Promise<void> {
+  const response = await fetch(
+    `${serverUrl}/api/vendor/orders/${orderId}/approve`,
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ vendorId }),
+    },
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Could not approve the order.");
+  }
+}
+
+/**
+ * Rejects a pending customer order.
+ */
+export async function rejectCustomerOrder(
+  vendorId: string,
+  orderId: string,
+): Promise<void> {
+  const response = await fetch(
+    `${serverUrl}/api/vendor/orders/${orderId}/reject`,
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ vendorId }),
+    },
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Could not reject the order.");
+  }
+}
+

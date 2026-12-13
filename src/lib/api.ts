@@ -240,3 +240,22 @@ export async function getCustomerOrders(
 
   return result.data;
 }
+
+
+export async function getVendorOrders(
+  vendorId: string,
+): Promise<CustomerOrder[]> {
+  const response = await fetch(
+    `${serverUrl}/api/vendor/orders?vendorId=${encodeURIComponent(vendorId)}`,
+    { cache: "no-store" },
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Could not fetch vendor orders.");
+  }
+
+  return result.data;
+}
+

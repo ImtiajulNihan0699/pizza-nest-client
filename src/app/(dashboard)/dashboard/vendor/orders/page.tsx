@@ -6,45 +6,117 @@ import Image from "next/image";
 
 import { useSession } from "@/lib/auth-client";
 import {
-  getCustomerOrders,
+  getVendorOrders,
   type CustomerOrder,
 } from "@/lib/api";
+import {
+  approveCustomerOrder,
+  rejectCustomerOrder,
+} from "@/lib/actions";
+import { toast } from "@/components/ui/toast";
 
-export default function MyOrdersPage() {
+export default function VendorOrdersPage() {
   const { data: session, isPending } = useSession();
 
   const [orders, setOrders] = useState<CustomerOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [processingId, setProcessingId] = useState<string | null>(null);
 
+  const vendorId = session?.user?.id;
+
+  // Fetch orders when the vendor session becomes available.
   useEffect(() => {
-    const fetchOrders = async () => {
-      if (isPending) return;
+    if (isPending || !vendorId) return;
 
-      if (!session?.user?.id) {
-        setLoading(false);
-        return;
-      }
+    let ignore = false;
 
+    const loadOrders = async () => {
       try {
-        const data = await getCustomerOrders(session.user.id);
-        setOrders(data);
+        const data = await getVendorOrders(vendorId);
+
+        if (!ignore) {
+          setOrders(data);
+          setError("");
+        }
       } catch (err) {
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Could not load your orders.",
-        );
+        if (!ignore) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Could not load customer orders.",
+          );
+        }
       } finally {
-        setLoading(false);
+        if (!ignore) {
+          setLoading(false);
+        }
       }
     };
 
-    fetchOrders();
-  }, [session, isPending]);
+    loadOrders();
 
-  if (isPending || loading) {
-    return <p className="p-6">Loading your orders...</p>;
+    return () => {
+      ignore = true;
+    };
+  }, [isPending, vendorId]);
+
+  // Approve or reject an order.
+  const handleOrderAction = async (
+    orderId: string,
+    action: "approve" | "reject",
+  ) => {
+    if (!vendorId) return;
+
+    try {
+      setProcessingId(orderId);
+
+      if (action === "approve") {
+        await approveCustomerOrder(vendorId, orderId);
+
+        toast.add({
+          title: "Order approved",
+          description: "The order has been marked as completed.",
+          type: "success",
+        });
+      } else {
+        await rejectCustomerOrder(vendorId, orderId);
+
+        toast.add({
+          title: "Order rejected",
+          description: "The order has been rejected.",
+          type: "success",
+        });
+      }
+
+      // Refresh the orders after updating their status.
+      const updatedOrders = await getVendorOrders(vendorId);
+      setOrders(updatedOrders);
+      setError("");
+    } catch (err) {
+      toast.add({
+        title: "Something went wrong",
+        description:
+          err instanceof Error
+            ? err.message
+            : "Could not update the order.",
+        type: "error",
+      });
+    } finally {
+      setProcessingId(null);
+    }
+  };
+
+  if (isPending) {
+    return <p className="p-6">Loading customer orders...</p>;
+  }
+
+  if (!vendorId) {
+    return <p className="p-6">Please log in to view your orders.</p>;
+  }
+
+  if (loading) {
+    return <p className="p-6">Loading customer orders...</p>;
   }
 
   if (error) {
@@ -54,81 +126,115 @@ export default function MyOrdersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-ink">My Orders</h1>
+        <h1 className="text-2xl font-bold text-ink">
+          Customer Orders
+        </h1>
+
         <p className="mt-1 text-sm text-ink-muted">
-          View and track your orders.
+          Manage orders placed by your customers.
         </p>
       </div>
 
       {orders.length === 0 ? (
         <div className="rounded-xl border bg-surface p-10 text-center">
           <h2 className="text-lg font-semibold">No orders yet</h2>
+
           <p className="mt-2 text-sm text-ink-muted">
-            Your orders will appear here after you place them.
+            Customer orders will appear here after they place an order.
           </p>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-xl border bg-surface">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b bg-muted/50">
-              <tr>
-                <th className="p-4">Item</th>
-                <th className="p-4">Price</th>
-                <th className="p-4">Payment</th>
-                <th className="p-4">Order Status</th>
-                <th className="p-4">Date</th>
-              </tr>
-            </thead>
+        <div className="space-y-4">
+          {orders.map((order) => (
+            <div
+              key={order._id}
+              className="rounded-xl border bg-surface p-5"
+            >
+              <div className="flex flex-col gap-5 sm:flex-row">
+                <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg">
+                  <Image
+                    src={order.itemImage}
+                    alt={order.itemName}
+                    fill
+                    sizes="96px"
+                    className="object-cover"
+                  />
+                </div>
 
-            <tbody>
-              {orders.map((order) => (
-                <tr key={order._id} className="border-b last:border-0">
-                  <td className="p-4">
-                    <div className="flex min-w-48 items-center gap-3">
-                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg">
-                        <Image
-                          src={order.itemImage}
-                          alt={order.itemName}
-                          fill
-                          sizes="56px"
-                          className="object-cover"
-                        />
-                      </div>
-                      <span className="font-medium">
-                        {order.itemName}
-                      </span>
-                    </div>
-                  </td>
+                <div className="flex-1 space-y-2">
+                  <h2 className="text-lg font-semibold">
+                    {order.itemName}
+                  </h2>
 
-                  <td className="p-4 font-medium">
-                    ৳{order.price}
-                  </td>
+                  <p className="text-sm text-ink-muted">
+                    Customer: {order.customerName}
+                  </p>
 
-                  <td className="p-4">
-                    <span className="text-green-600">
-                      Paid
-                    </span>
-                  </td>
+                  <p className="text-sm text-ink-muted">
+                    Email: {order.customerEmail}
+                  </p>
 
-                  <td className="p-4">
+                  <p className="font-semibold">
+                    Price: ৳{order.price}
+                  </p>
+
+                  <p className="text-sm">
+                    Payment:{" "}
+                    <span className="text-green-600">Paid</span>
+                  </p>
+
+                  <p className="text-sm">
+                    Order Status:{" "}
                     {order.orderStatus === "completed" ? (
-                      <span className="font-medium text-green-600">
+                      <span className="font-semibold text-green-600">
                         Order Completed
                       </span>
+                    ) : order.orderStatus === "rejected" ? (
+                      <span className="font-semibold text-red-600">
+                        Rejected
+                      </span>
                     ) : (
-                      <span className="font-medium text-orange-600">
+                      <span className="font-semibold text-orange-600">
                         Pending
                       </span>
                     )}
-                  </td>
+                  </p>
 
-                  <td className="whitespace-nowrap p-4">
+                  <p className="text-xs text-ink-muted">
                     {new Date(order.createdAt).toLocaleDateString()}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                  </p>
+
+                  {order.orderStatus === "pending" && (
+                    <div className="flex flex-wrap gap-3 pt-2">
+                      <button
+                        onClick={() =>
+                          handleOrderAction(order._id, "approve")
+                        }
+                        disabled={processingId !== null}
+                        className="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {processingId === order._id
+                          ? "Please wait..."
+                          : "Approve"}
+                      </button>
+
+                      <button
+                        onClick={() =>
+                          handleOrderAction(order._id, "reject")
+                        }
+                        disabled={processingId !== null}
+                        className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        {processingId === order._id
+                          ? "Please wait..."
+                          : "Reject"}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       )}
     </div>
