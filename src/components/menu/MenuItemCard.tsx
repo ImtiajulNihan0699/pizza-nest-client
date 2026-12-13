@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import type { MenuItem } from "@/lib/api";
 import EditMenuItemDialog from "./EditMenuItemDialog";
+import DeleteMenuItemDialog from "./DeleteMenuItemDialog";
 
 type MenuItemCardProps = {
   item: MenuItem;
@@ -14,6 +15,7 @@ type MenuItemCardProps = {
 
 const MenuItemCard = ({ item, variant }: MenuItemCardProps) => {
   const [isEditOpen, setIsEditOpen] = useState(false);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   return (
     <div className="overflow-hidden rounded-2xl border border-ink/10 bg-surface shadow-sm transition-shadow hover:shadow-md">
@@ -62,6 +64,7 @@ const MenuItemCard = ({ item, variant }: MenuItemCardProps) => {
 
               <button
                 type="button"
+                onClick={() => setIsDeleteOpen(true)}
                 className="flex-1 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
               >
                 Delete
@@ -80,12 +83,21 @@ const MenuItemCard = ({ item, variant }: MenuItemCardProps) => {
 
       {/* Edit Dialog */}
       {variant === "vendor" && (
-        <EditMenuItemDialog
-          item={item}
-          open={isEditOpen}
-          onOpenChange={setIsEditOpen}
-          onUpdated={() => window.location.reload()}
-        />
+        <>
+          <EditMenuItemDialog
+            item={item}
+            open={isEditOpen}
+            onOpenChange={setIsEditOpen}
+            onUpdated={() => window.location.reload()}
+          />
+
+          <DeleteMenuItemDialog
+            item={item}
+            open={isDeleteOpen}
+            onOpenChange={setIsDeleteOpen}
+            onDeleted={() => window.location.reload()}
+          />
+        </>
       )}
     </div>
   );
