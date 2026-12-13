@@ -55,6 +55,31 @@ export async function getAllMenuItems(
 }
 
 
+/**
+ * Fetch one approved menu item by ID.
+ * GET /api/customer/menu/:id
+ */
+export async function getMenuItemById(
+  itemId: string,
+): Promise<MenuItem> {
+  const response = await fetch(
+    `${serverUrl}/api/customer/menu/${itemId}`,
+    {
+      cache: "no-store",
+    },
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      result.message || "Could not load the menu item.",
+    );
+  }
+
+  return result.data;
+}
+
 /** The vendor's plan, counted on the server so it cannot be faked here. */
 export type VendorSubscription = {
   premium: boolean;
@@ -177,6 +202,40 @@ export async function getMenuItemsForAdmin(token: string): Promise<MenuItem[]> {
 
   if (!response.ok) {
     throw new Error(result.message || result.error || "Could not load the menu items.");
+  }
+
+  return result.data;
+}
+
+
+export type CustomerOrder = {
+  _id: string;
+  customerId: string;
+  customerName: string;
+  customerEmail: string;
+  vendorId: string;
+  menuItemId: string;
+  itemName: string;
+  itemDescription: string;
+  itemImage: string;
+  price: number;
+  paymentStatus: string;
+  orderStatus: "pending" | "completed" | "rejected";
+  createdAt: string;
+};
+
+export async function getCustomerOrders(
+  customerId: string,
+): Promise<CustomerOrder[]> {
+  const response = await fetch(
+    `${serverUrl}/api/customer/orders?customerId=${encodeURIComponent(customerId)}`,
+    { cache: "no-store" },
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Could not fetch your orders.");
   }
 
   return result.data;

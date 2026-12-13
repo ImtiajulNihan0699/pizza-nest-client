@@ -28,7 +28,7 @@ if (process.env.NODE_ENV !== "production") {
   globalForMongo.mongoClient = client;
 }
 
-const db = client.db("pizzanest_app_db");
+export const db = client.db("pizzanest_app_db");
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, {

@@ -2,6 +2,10 @@
  * Every request that changes data on the PizzaNest server lives here
  * (POST now, PUT / PATCH later). Read-only GET requests go in src/lib/api.ts.
  */
+"use server";
+import { headers } from "next/headers";
+import { ObjectId } from "mongodb";
+import { auth, db } from "@/lib/auth";
 
 import type { MenuItem } from "@/lib/api";
 
@@ -159,4 +163,74 @@ export async function updateMenuItem(
   }
 
   return result.data;
+}
+
+
+
+/**
+ * Creates a customer order after simulated payment.
+ * Saves the order directly to MongoDB.
+ */
+export async function createCustomerOrder(itemId: string) {
+  // Verify the logged-in customer.
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) {
+    throw new Error("Please log in to place an order.");
+  }
+
+  if (session.user.role !== "customer") {
+    throw new Error("Only customers can place orders.");
+  }
+
+  // Validate the menu item ID.
+  if (!ObjectId.isValid(itemId)) {
+    throw new Error("Invalid menu item ID.");
+  }
+
+  // Get the actual menu item from MongoDB.
+  const menuItem = await db.collection("menuItems").findOne({
+    _id: new ObjectId(itemId),
+    isActive: true,
+    status: "approved",
+  });
+
+  if (!menuItem) {
+    throw new Error("Menu item is unavailable.");
+  }
+
+  // Prepare the order.
+  const newOrder = {
+    customerId: session.user.id,
+    customerName: session.user.name,
+    customerEmail: session.user.email,
+
+    vendorId: menuItem.vendorId,
+    menuItemId: menuItem._id.toString(),
+
+    itemName: menuItem.name,
+    itemDescription: menuItem.description,
+    itemImage: menuItem.image,
+    price: menuItem.price,
+
+    paymentStatus: "paid",
+    paymentMethod: "simulated",
+    orderStatus: "pending",
+
+    createdAt: new Date(),
+  };
+
+  // Save the order.
+  const result = await db.collection("orders").insertOne(newOrder);
+
+  return {
+    success: true,
+    message: "Your order has been placed successfully.",
+   data: {
+  ...newOrder,
+  _id: result.insertedId.toString(),
+},
+  };
 }

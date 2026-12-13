@@ -7,6 +7,7 @@ import { useState } from "react";
 import type { MenuItem } from "@/lib/api";
 import EditMenuItemDialog from "./EditMenuItemDialog";
 import DeleteMenuItemDialog from "./DeleteMenuItemDialog";
+import MenuItemDetailsDialog from "./MenuItemDetailsDialog";
 
 type MenuItemCardProps = {
   item: MenuItem;
@@ -16,6 +17,7 @@ type MenuItemCardProps = {
 const MenuItemCard = ({ item, variant }: MenuItemCardProps) => {
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
   return (
     <div className="overflow-hidden rounded-2xl border border-ink/10 bg-surface shadow-sm transition-shadow hover:shadow-md">
@@ -73,6 +75,7 @@ const MenuItemCard = ({ item, variant }: MenuItemCardProps) => {
           ) : (
             <button
               type="button"
+              onClick={() => setIsDetailsOpen(true)}
               className="w-full rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:opacity-90"
             >
               See Details
@@ -81,7 +84,7 @@ const MenuItemCard = ({ item, variant }: MenuItemCardProps) => {
         </div>
       </div>
 
-      {/* Edit Dialog */}
+      {/* Vendor dialogs */}
       {variant === "vendor" && (
         <>
           <EditMenuItemDialog
@@ -98,6 +101,15 @@ const MenuItemCard = ({ item, variant }: MenuItemCardProps) => {
             onDeleted={() => window.location.reload()}
           />
         </>
+      )}
+
+      {/* Customer details dialog */}
+      {variant === "customer" && (
+        <MenuItemDetailsDialog
+          item={item}
+          open={isDetailsOpen}
+          onOpenChange={setIsDetailsOpen}
+        />
       )}
     </div>
   );
