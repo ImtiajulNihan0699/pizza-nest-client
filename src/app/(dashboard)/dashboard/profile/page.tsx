@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -94,7 +95,7 @@ const ProfileSettingsPage = () => {
     try {
       let imageUrl = image ?? undefined;
 
-      // Upload a new photo if one was selected.
+      // Upload a new profile photo if selected.
       if (file instanceof File && file.size > 0) {
         const uploadData = new FormData();
         uploadData.append("image", file);
@@ -196,14 +197,17 @@ const ProfileSettingsPage = () => {
           {/* Profile photo */}
           <div className="flex items-center gap-4">
             {image ? (
-              <img
+              <Image
                 src={image}
                 alt="Profile"
+                width={80}
+                height={80}
+                unoptimized
                 className="size-20 rounded-full border border-ink/10 object-cover"
               />
             ) : (
               <div className="flex size-20 items-center justify-center rounded-full bg-brand/10 text-2xl font-semibold text-brand">
-                {name.charAt(0).toUpperCase()}
+                {name.charAt(0).toUpperCase() || "U"}
               </div>
             )}
 
@@ -270,9 +274,6 @@ const ProfileSettingsPage = () => {
             name="address"
             value={address}
             onChange={(event) => setAddress(event.target.value)}
-            onChangeCapture={(event) =>
-              setAddress(event.currentTarget.value)
-            }
             placeholder="Enter your address"
             rows={3}
             className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
@@ -294,7 +295,7 @@ const ProfileSettingsPage = () => {
           </p>
         </div>
 
-        {/* Save */}
+        {/* Save button */}
         <div className="flex justify-end border-t border-ink/10 pt-5">
           <Button
             type="submit"
