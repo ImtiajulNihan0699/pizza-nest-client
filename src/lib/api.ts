@@ -185,6 +185,31 @@ export async function getAllUsers(token: string): Promise<AdminUser[]> {
   return result.data;
 }
 
+export async function updateUserRole(
+  token: string,
+  userId: string,
+  role: "admin" | "vendor" | "customer",
+): Promise<void> {
+  const response = await fetch(
+    `${serverUrl}/api/admin/users/${userId}/role`,
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ role }),
+    },
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      result.message || result.error || "Could not update the user role.",
+    );
+  }
+}
 /**
  * Every menu item from every vendor, pending ones included, for the admin
  * approval page.

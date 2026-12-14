@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
-import { getAllUsers, type AdminUser } from "@/lib/api";
+import { getAllUsers, updateUserRole, type AdminUser } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 
 // The three roles the app uses. "customer" is the normal signed-up user.
@@ -28,6 +28,44 @@ const AdminUsers = () => {
 
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [loading, setLoading] = useState(true);
+
+  const [updatingUserId, setUpdatingUserId] = useState<string | null>(null);
+
+  const handleRoleChange = async (
+    userId: string,
+    newRole: "admin" | "vendor" | "customer",
+  ) => {
+    const user = users.find((item) => item._id === userId);
+
+    if (!user || user.role === newRole) return;
+
+    setUpdatingUserId(userId);
+
+    try {
+      await updateUserRole(token!, userId, newRole);
+
+      setUsers((currentUsers) =>
+        currentUsers.map((item) =>
+          item._id === userId ? { ...item, role: newRole } : item,
+        ),
+      );
+
+      toast.add({
+        title: "Role updated",
+        description: `${user.name}'s role changed to ${newRole}.`,
+        type: "success",
+      });
+    } catch (error) {
+      toast.add({
+        title: "Could not update role",
+        description:
+          error instanceof Error ? error.message : "Please try again.",
+        type: "error",
+      });
+    } finally {
+      setUpdatingUserId(null);
+    }
+  };
 
   useEffect(() => {
     if (!token) {
@@ -90,7 +128,10 @@ const AdminUsers = () => {
 
           <tbody>
             {users.map((user) => (
-              <tr key={user._id} className="border-b border-ink/5 last:border-0">
+              <tr
+                key={user._id}
+                className="border-b border-ink/5 last:border-0"
+              >
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
                     <Avatar className="size-9">
@@ -112,9 +153,16 @@ const AdminUsers = () => {
                   {/* defaultValue, not value, because nothing listens for a
                       change yet. The server update comes later. */}
                   <select
-                    defaultValue={user.role}
+                    value={user.role}
+                    onChange={(event) =>
+                      handleRoleChange(
+                        user._id,
+                        event.target.value as "admin" | "vendor" | "customer",
+                      )
+                    }
+                    disabled={updatingUserId === user._id}
                     aria-label={`Role for ${user.name}`}
-                    className="h-9 rounded-lg border border-ink/15 bg-surface px-2 text-sm text-ink"
+                    className="h-9 rounded-lg border border-ink/15 bg-surface px-2 text-sm text-ink disabled:cursor-wait disabled:opacity-50"
                   >
                     {roles.map((name) => (
                       <option key={name} value={name}>
