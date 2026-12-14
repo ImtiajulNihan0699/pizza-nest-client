@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 
 import { useSession } from "@/lib/auth-client";
+import { requireTokenFromClient } from "@/lib/getTokenFromClient";
 import {
   getVendorOrders,
   type CustomerOrder,
@@ -33,7 +34,9 @@ export default function VendorOrdersPage() {
 
     const loadOrders = async () => {
       try {
-        const data = await getVendorOrders(vendorId);
+        const token = await requireTokenFromClient();
+
+        const data = await getVendorOrders(token, vendorId);
 
         if (!ignore) {
           setOrders(data);
@@ -90,7 +93,9 @@ export default function VendorOrdersPage() {
       }
 
       // Refresh the orders after updating their status.
-      const updatedOrders = await getVendorOrders(vendorId);
+      const refreshToken = await requireTokenFromClient();
+
+      const updatedOrders = await getVendorOrders(refreshToken, vendorId);
       setOrders(updatedOrders);
       setError("");
     } catch (err) {

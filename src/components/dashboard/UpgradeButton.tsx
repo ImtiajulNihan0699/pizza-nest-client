@@ -6,6 +6,7 @@ import { toast } from "@/components/ui/toast";
 import { startSubscriptionCheckout } from "@/lib/actions";
 import { getVendorSubscription } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
+import { requireTokenFromClient } from "@/lib/getTokenFromClient";
 
 /**
  * The Upgrade to Premium button. The server creates the Stripe Checkout
@@ -17,8 +18,8 @@ import { useSession } from "@/lib/auth-client";
  */
 const UpgradeButton = () => {
   const { data: session } = useSession();
-  const token = session?.session.token;
-  // TEMPORARY: the server has no authentication, so it needs these two.
+  // The backend identifies the vendor from the JWT, but the checkout route
+  // still reads the vendor id and email from the body, so both are sent.
   const userId = session?.user.id;
   const email = session?.user.email;
 
@@ -29,21 +30,22 @@ const UpgradeButton = () => {
   // The Premium status is read from the server, never guessed here, so an
   // already subscribed vendor cannot be sent to Stripe to pay a second time.
   useEffect(() => {
-    if (!token || !userId) {
+    if (!userId) {
       return;
     }
 
-    getVendorSubscription(token, userId)
+    requireTokenFromClient()
+      .then((token) => getVendorSubscription(token, userId))
       .then((plan) => setPremium(plan.premium))
       .catch(() => {
         // The plan line above the cards already reports loading problems, so
         // one failed check does not need a second toast here.
       })
       .finally(() => setLoading(false));
-  }, [token, userId]);
+  }, [userId]);
 
   const handleClick = async () => {
-    if (!token || !userId || !email) {
+    if (!userId || !email) {
       return;
     }
 
@@ -61,7 +63,9 @@ const UpgradeButton = () => {
     setStarting(true);
 
     try {
-      const url = await startSubscriptionCheckout(token, userId, email);
+      // startSubscriptionCheckout is a server action: it reads the JWT from
+      // the session cookie itself, so no token is passed from the browser.
+      const url = await startSubscriptionCheckout(userId, email);
 
       // A full page move, because Stripe's checkout is not part of this app.
       window.location.href = url;

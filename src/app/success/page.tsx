@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { stripe } from "@/lib/stripe";
 import { checkoutVerify } from "@/lib/payment";
 import { getUserSession } from "@/lib/server";
+import { getTokenFromServer } from "@/lib/getTokenFromServer";
 
 // This page can only be built after Stripe sends the session id back, so it is
 // rendered on request instead of being prerendered.
@@ -44,9 +45,17 @@ export default async function Success({
     redirect("/signin");
   }
 
+  // This page is rendered on the server, so the JWT comes from the session
+  // cookie. The backend checks it against /api/auth/jwks.
+  const token = await getTokenFromServer();
+
+  if (!token) {
+    redirect("/signin");
+  }
+
   // This is the call that saves the payment and turns on premium. Opening this
   // page a second time is fine: the server then answers "already verified".
-  const result = await checkoutVerify(session_id, userSession.session.token);
+  const result = await checkoutVerify(session_id, token);
 
   const isPremium =
     result.success === true || result.message === "Payment already verified";

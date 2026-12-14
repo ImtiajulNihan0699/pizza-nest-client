@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
+import { jwt } from "better-auth/plugins";
 
 const dbUrl = process.env.DB_URL;
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
@@ -44,6 +45,15 @@ export const auth = betterAuth({
       clientSecret: googleClientSecret,
     },
   },
+  plugins: [jwt()],
+  session: {
+    cookieCache: {
+      enabled: true,
+      strategy: "jwt",
+      maxAge: 7 * 24 * 60 * 60, // 7 days
+    },
+  },
+
   user: {
     additionalFields: {
       // "customer" or "vendor". Picked on the sign up form.
@@ -54,12 +64,11 @@ export const auth = betterAuth({
         defaultValue: "customer",
       },
       premium: {
-       type: "boolean",
-       required: false,
-       defaultValue: false,
-       input: false, // security: যাতে কেউ API কল করে নিজেকে premium বানাতে না পারে
-     },
-
+        type: "boolean",
+        required: false,
+        defaultValue: false,
+        input: false, // security: যাতে কেউ API কল করে নিজেকে premium বানাতে না পারে
+      },
     },
   },
   databaseHooks: {

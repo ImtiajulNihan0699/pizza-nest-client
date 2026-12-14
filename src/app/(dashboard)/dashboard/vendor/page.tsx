@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import { useSession } from "@/lib/auth-client";
+import { requireTokenFromClient } from "@/lib/getTokenFromClient";
 import {
   getVendorOrders,
   type CustomerOrder,
@@ -26,7 +27,9 @@ export default function VendorDashboardPage() {
 
     const loadDashboard = async () => {
       try {
-        const data = await getVendorOrders(vendorId);
+        const token = await requireTokenFromClient();
+
+        const data = await getVendorOrders(token, vendorId);
 
         if (!ignore) {
           setOrders(data);

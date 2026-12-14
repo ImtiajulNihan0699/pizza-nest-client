@@ -15,10 +15,9 @@ import { useSession } from "@/lib/auth-client";
 const AddItemForm = () => {
   const router = useRouter();
   const { data: session, isPending } = useSession();
-  // The server needs this token to know which vendor is adding the item.
-  const token = session?.session.token;
   const role = session?.user.role;
-  // TEMPORARY: the server has no authentication, so it needs the vendor id.
+  // The backend identifies the user from the JWT, but these vendor routes
+  // still read the vendor id from the query string or body, so it is sent too.
   const userId = session?.user.id;
 
   const [saving, setSaving] = useState(false);
@@ -70,7 +69,7 @@ const AddItemForm = () => {
     // after the first await.
     const formElement = event.currentTarget;
 
-    if (!token || !userId) {
+    if (!userId) {
       return;
     }
 
@@ -107,7 +106,9 @@ const AddItemForm = () => {
     setSaving(true);
 
     try {
-      const result = await addMenuItem(token, userId, {
+      // addMenuItem is a server action and reads the JWT from the session
+      // cookie itself, so no token is passed from the browser.
+      const result = await addMenuItem(userId, {
         name: String(form.get("name")),
         description: String(form.get("description")),
         price,
@@ -152,7 +153,7 @@ const AddItemForm = () => {
     return <p className="text-sm text-ink-muted">Loading...</p>;
   }
 
-  if (!token) {
+  if (!userId) {
     return (
       <p className="text-sm text-ink-muted">Please sign in to add menu items.</p>
     );

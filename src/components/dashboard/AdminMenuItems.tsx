@@ -8,11 +8,13 @@ import { toast } from "@/components/ui/toast";
 import { setMenuItemStatus } from "@/lib/actions";
 import { getMenuItemsForAdmin, type MenuItem } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
+import { requireTokenFromClient } from "@/lib/getTokenFromClient";
 
 const AdminMenuItems = () => {
   const { data: session, isPending } = useSession();
-  const token = session?.session.token;
   const role = session?.user.role;
+  // Drives the load below: once Better Auth knows who is signed in, fetch.
+  const signedIn = Boolean(session?.user);
 
   const [items, setItems] = useState<MenuItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -21,11 +23,12 @@ const AdminMenuItems = () => {
   const [busyId, setBusyId] = useState("");
 
   useEffect(() => {
-    if (!token) {
+    if (!signedIn) {
       return;
     }
 
-    getMenuItemsForAdmin(token)
+    requireTokenFromClient()
+      .then((token) => getMenuItemsForAdmin(token))
       .then((data) => setItems(data))
       .catch((error) => {
         toast.add({
@@ -36,20 +39,17 @@ const AdminMenuItems = () => {
         });
       })
       .finally(() => setLoading(false));
-  }, [token]);
+  }, [signedIn]);
 
   const handleStatus = async (
     itemId: string,
     status: "approved" | "rejected",
   ) => {
-    if (!token) {
-      return;
-    }
-
     setBusyId(itemId);
 
     try {
-      await setMenuItemStatus(token, itemId, status);
+      // setMenuItemStatus is a server action and reads the JWT itself.
+      await setMenuItemStatus(itemId, status);
 
       // Update the row in place, so the table matches the server without
       // loading everything again.
@@ -83,7 +83,7 @@ const AdminMenuItems = () => {
     return <Skeleton className="h-80 w-full rounded-2xl" />;
   }
 
-  if (!token) {
+  if (!signedIn) {
     return (
       <p className="text-sm text-ink-muted">
         Please sign in to manage menu items.

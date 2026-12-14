@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSession } from "@/lib/auth-client";
+import { requireTokenFromClient } from "@/lib/getTokenFromClient";
 import {
   getAllUsers,
   getMenuItemsForAdmin,
@@ -30,11 +31,14 @@ export default function AdminDashboardPage() {
         setLoading(true);
         setError("");
 
-        // JWT is temporarily disabled in the backend.
+        // All three admin routes sit behind verifyToken + verifyRole("admin"),
+        // so they need the signed-in admin's JWT.
+        const token = await requireTokenFromClient();
+
         const [usersData, menuData, transactionData] = await Promise.all([
-          getAllUsers(""),
-          getMenuItemsForAdmin(""),
-          getAdminTransactions(""),
+          getAllUsers(token),
+          getMenuItemsForAdmin(token),
+          getAdminTransactions(token),
         ]);
 
         if (!ignore) {

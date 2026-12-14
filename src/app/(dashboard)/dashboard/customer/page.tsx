@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { useSession } from "@/lib/auth-client";
+import { requireTokenFromClient } from "@/lib/getTokenFromClient";
 import {
   getCustomerOrders,
   type CustomerOrder,
@@ -27,7 +28,9 @@ export default function CustomerDashboardPage() {
 
     const loadDashboard = async () => {
       try {
-        const data = await getCustomerOrders(customerId);
+        const token = await requireTokenFromClient();
+
+        const data = await getCustomerOrders(token, customerId);
 
         if (!ignore) {
           setOrders(data);

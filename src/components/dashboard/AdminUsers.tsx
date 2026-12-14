@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
 import { getAllUsers, updateUserRole, type AdminUser } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
+import { requireTokenFromClient } from "@/lib/getTokenFromClient";
 
 // The three roles the app uses. "customer" is the normal signed-up user.
 const roles = ["admin", "vendor", "customer"];
@@ -22,9 +23,9 @@ const getInitials = (name: string) =>
 
 const AdminUsers = () => {
   const { data: session, isPending } = useSession();
-  // The server only answers this with an admin's token.
-  const token = session?.session.token;
   const role = session?.user.role;
+  // Drives the load below: once Better Auth knows who is signed in, fetch.
+  const signedIn = Boolean(session?.user);
 
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [loading, setLoading] = useState(true);
@@ -42,7 +43,9 @@ const AdminUsers = () => {
     setUpdatingUserId(userId);
 
     try {
-      await updateUserRole(token!, userId, newRole);
+      const token = await requireTokenFromClient();
+
+      await updateUserRole(token, userId, newRole);
 
       setUsers((currentUsers) =>
         currentUsers.map((item) =>
@@ -68,11 +71,12 @@ const AdminUsers = () => {
   };
 
   useEffect(() => {
-    if (!token) {
+    if (!signedIn) {
       return;
     }
 
-    getAllUsers(token)
+    requireTokenFromClient()
+      .then((token) => getAllUsers(token))
       .then((data) => setUsers(data))
       .catch((error) => {
         toast.add({
@@ -83,13 +87,13 @@ const AdminUsers = () => {
         });
       })
       .finally(() => setLoading(false));
-  }, [token]);
+  }, [signedIn]);
 
   if (isPending || loading) {
     return <Skeleton className="h-80 w-full rounded-2xl" />;
   }
 
-  if (!token) {
+  if (!signedIn) {
     return (
       <p className="text-sm text-ink-muted">Please sign in to manage users.</p>
     );

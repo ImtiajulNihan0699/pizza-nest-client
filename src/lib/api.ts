@@ -1,6 +1,11 @@
 /**
  * Every GET request to the PizzaNest server lives here.
  * Requests that change data (POST / PUT) go in src/lib/actions.ts instead.
+ *
+ * The "token" parameter these functions take is the Better Auth JWT. This file
+ * is imported from both the browser and the server, so it never fetches the
+ * token itself: the caller passes it, using requireTokenFromClient in a client
+ * component or requireTokenFromServer in server code.
  */
 
 const serverUrl = process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000";
@@ -96,9 +101,8 @@ export async function getVendorSubscription(
   token: string,
   vendorId: string,
 ): Promise<VendorSubscription> {
-  // TEMPORARY: the server has no authentication right now, so it reads the
-  // vendor id from the query string instead of from the session. The token is
-  // still sent, so restoring authentication only means deleting the vendorId.
+  // The route verifies the JWT, but it still reads the vendor id from the
+  // query string rather than from the token's claims, so both are sent.
   const response = await fetch(
     `${serverUrl}/api/vendor/subscription?vendorId=${encodeURIComponent(vendorId)}`,
     {
@@ -121,15 +125,15 @@ export async function getVendorSubscription(
 }
 
 /**
- * Only the signed-in vendor's own items, so it needs their session token.
+ * Only the signed-in vendor's own items, so it needs their JWT.
  * GET /api/vendor/menu
  */
 export async function getVendorMenuItems(
   token: string,
   vendorId: string,
 ): Promise<MenuItem[]> {
-  // TEMPORARY: see getVendorSubscription - the vendor id travels in the query
-  // string while the server has no authentication.
+  // See getVendorSubscription: the vendor id still travels in the query
+  // string even though the JWT already identifies the vendor.
   const response = await fetch(
     `${serverUrl}/api/vendor/menu?vendorId=${encodeURIComponent(vendorId)}`,
     {
@@ -165,7 +169,7 @@ export type AdminUser = {
 };
 
 /**
- * Every registered user. Admin only, so it needs the admin's session token.
+ * Every registered user. Admin only, so it needs the admin's JWT.
  * GET /api/admin/users
  */
 export async function getAllUsers(token: string): Promise<AdminUser[]> {
@@ -293,11 +297,17 @@ export type CustomerOrder = {
 };
 
 export async function getCustomerOrders(
+  token: string,
   customerId: string,
 ): Promise<CustomerOrder[]> {
   const response = await fetch(
     `${serverUrl}/api/customer/orders?customerId=${encodeURIComponent(customerId)}`,
-    { cache: "no-store" },
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      cache: "no-store",
+    },
   );
 
   const result = await response.json();
@@ -311,11 +321,17 @@ export async function getCustomerOrders(
 
 
 export async function getVendorOrders(
+  token: string,
   vendorId: string,
 ): Promise<CustomerOrder[]> {
   const response = await fetch(
     `${serverUrl}/api/vendor/orders?vendorId=${encodeURIComponent(vendorId)}`,
-    { cache: "no-store" },
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      cache: "no-store",
+    },
   );
 
   const result = await response.json();

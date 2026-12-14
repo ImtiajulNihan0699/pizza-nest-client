@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 
 import { useSession } from "@/lib/auth-client";
+import { requireTokenFromClient } from "@/lib/getTokenFromClient";
 import {
   getCustomerOrders,
   type CustomerOrder,
@@ -27,7 +28,9 @@ export default function MyOrdersPage() {
       }
 
       try {
-        const data = await getCustomerOrders(session.user.id);
+        const token = await requireTokenFromClient();
+
+        const data = await getCustomerOrders(token, session.user.id);
         setOrders(data);
       } catch (err) {
         setError(

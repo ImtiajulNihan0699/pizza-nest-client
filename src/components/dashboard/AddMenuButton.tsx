@@ -6,6 +6,7 @@ import { useState, type ComponentProps } from "react";
 import { toast } from "@/components/ui/toast";
 import { getVendorSubscription } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
+import { requireTokenFromClient } from "@/lib/getTokenFromClient";
 
 /**
  * The one "Add Menu" button for the whole vendor dashboard.
@@ -18,20 +19,22 @@ import { useSession } from "@/lib/auth-client";
 const AddMenuButton = ({ children, ...props }: ComponentProps<"button">) => {
   const router = useRouter();
   const { data: session } = useSession();
-  const token = session?.session.token;
-  // TEMPORARY: the server has no authentication, so it needs the vendor id.
+  // The backend identifies the user from the JWT, but these vendor routes
+  // still read the vendor id from the query string or body, so it is sent too.
   const userId = session?.user.id;
 
   const [checking, setChecking] = useState(false);
 
   const handleClick = async () => {
-    if (!token || !userId) {
+    if (!userId) {
       return;
     }
 
     setChecking(true);
 
     try {
+      const token = await requireTokenFromClient();
+
       const plan = await getVendorSubscription(token, userId);
 
       if (plan.canAddItem) {

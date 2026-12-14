@@ -8,13 +8,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
 import { getVendorMenuItems, type MenuItem } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
+import { requireTokenFromClient } from "@/lib/getTokenFromClient";
 
 const VendorMenuItems = () => {
   const { data: session, isPending } = useSession();
-  // The server uses this token to return only this vendor's items.
-  const token = session?.session.token;
   const role = session?.user.role;
-  // TEMPORARY: the server has no authentication, so it needs the vendor id.
+  // The backend identifies the user from the JWT, but these vendor routes
+  // still read the vendor id from the query string or body, so it is sent too.
   const userId = session?.user.id;
 
   const [items, setItems] = useState<MenuItem[]>([]);
@@ -22,11 +22,12 @@ const VendorMenuItems = () => {
 
   // Load the vendor's own items as soon as we have their token.
   useEffect(() => {
-    if (!token || !userId) {
+    if (!userId) {
       return;
     }
 
-    getVendorMenuItems(token, userId)
+    requireTokenFromClient()
+      .then((token) => getVendorMenuItems(token, userId))
       .then((data) => setItems(data))
       .catch((error) => {
         toast.add({
@@ -37,13 +38,13 @@ const VendorMenuItems = () => {
         });
       })
       .finally(() => setLoading(false));
-  }, [token, userId]);
+  }, [userId]);
 
   if (isPending) {
     return <p className="text-sm text-ink-muted">Loading...</p>;
   }
 
-  if (!token) {
+  if (!userId) {
     return (
       <p className="text-sm text-ink-muted">
         Please sign in to see your menu items.

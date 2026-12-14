@@ -6,6 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
 import { getVendorSubscription, type VendorSubscription } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
+import { requireTokenFromClient } from "@/lib/getTokenFromClient";
 
 /**
  * The plan line on the subscription page. It always asks the server, so after
@@ -13,20 +14,23 @@ import { useSession } from "@/lib/auth-client";
  */
 const VendorPlanStatus = () => {
   const { data: session, isPending } = useSession();
-  const token = session?.session.token;
   const role = session?.user.role;
-  // TEMPORARY: the server has no authentication, so it needs the vendor id.
+  // The backend identifies the user from the JWT, but these vendor routes
+  // still read the vendor id from the query string or body, so it is sent too.
   const userId = session?.user.id;
 
   const [plan, setPlan] = useState<VendorSubscription | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!token || !userId) {
+    if (!userId) {
       return;
     }
 
-    getVendorSubscription(token, userId)
+    // The JWT is fetched for this request rather than kept in render state, so
+    // an expired one is replaced instead of being sent again.
+    requireTokenFromClient()
+      .then((token) => getVendorSubscription(token, userId))
       .then((data) => setPlan(data))
       .catch((error) => {
         toast.add({
@@ -37,13 +41,13 @@ const VendorPlanStatus = () => {
         });
       })
       .finally(() => setLoading(false));
-  }, [token, userId]);
+  }, [userId]);
 
   if (isPending || loading) {
     return <Skeleton className="mx-auto mt-6 h-14 w-full max-w-sm rounded-2xl" />;
   }
 
-  if (!token || role !== "vendor" || !plan) {
+  if (!userId || role !== "vendor" || !plan) {
     return null;
   }
 

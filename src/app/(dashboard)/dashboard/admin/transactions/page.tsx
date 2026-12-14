@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { getAdminTransactions } from "@/lib/admin";
+import { requireTokenFromClient } from "@/lib/getTokenFromClient";
 
 interface Transaction {
   _id: string;
@@ -24,7 +25,9 @@ export default function TransactionsPage() {
   useEffect(() => {
     const fetchTransactions = async () => {
       try {
-        const result = await getAdminTransactions();
+        const token = await requireTokenFromClient();
+
+        const result = await getAdminTransactions(token);
 
         if (result.success) {
           setTransactions(result.data);

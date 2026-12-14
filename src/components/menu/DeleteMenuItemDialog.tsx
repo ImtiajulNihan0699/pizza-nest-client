@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import type { MenuItem } from "@/lib/api";
+import { requireTokenFromClient } from "@/lib/getTokenFromClient";
 import { toast } from "@/components/ui/toast";
 
 import {
@@ -38,12 +39,15 @@ const DeleteMenuItemDialog = ({
     try {
       setIsDeleting(true);
 
+      const token = await requireTokenFromClient();
+
       const response = await fetch(
         `${serverUrl}/api/vendor/menu/${item._id}`,
         {
           method: "DELETE",
           headers: {
             "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify({
             vendorId: item.vendorId,
