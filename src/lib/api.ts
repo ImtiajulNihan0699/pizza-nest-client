@@ -208,6 +208,49 @@ export async function getMenuItemsForAdmin(token: string): Promise<MenuItem[]> {
 }
 
 
+/**
+ * One vendor subscription transaction.
+ */
+export type AdminTransaction = {
+  _id: string;
+  sessionId: string;
+  userId: string;
+  customer_email: string;
+  payment_status: string;
+  payment_intent: string;
+  payment_date: string;
+  vendorName: string;
+  vendorEmail: string;
+};
+
+/**
+ * All vendor subscription transactions.
+ * GET /api/admin/transactions
+ */
+export async function getAdminTransactions(
+  token: string,
+): Promise<AdminTransaction[]> {
+  const response = await fetch(
+    `${serverUrl}/api/admin/transactions`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      cache: "no-store",
+    },
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      result.message || result.error || "Could not load transactions.",
+    );
+  }
+
+  return result.data;
+}
+
 export type CustomerOrder = {
   _id: string;
   customerId: string;
@@ -258,4 +301,6 @@ export async function getVendorOrders(
 
   return result.data;
 }
+
+
 
