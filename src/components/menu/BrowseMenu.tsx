@@ -106,7 +106,7 @@ const BrowseMenu = () => {
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
           placeholder="Search pizzas, drinks, desserts..."
-          className="flex-1 rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
+          className="flex-1 rounded-xl border border-ink/15 bg-surface px-4 py-3 text-sm text-ink placeholder:text-ink-muted outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
         />
         <button
           type="submit"
@@ -128,7 +128,7 @@ const BrowseMenu = () => {
               className={`rounded-full border px-5 py-2 text-sm font-medium transition ${
                 category === item
                   ? "border-brand bg-brand text-white"
-                  : "border-ink/15 bg-white text-ink hover:border-brand hover:text-brand"
+                  : "border-ink/15 bg-surface text-ink hover:border-brand hover:text-brand"
               }`}
             >
               {item}

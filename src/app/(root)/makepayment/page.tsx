@@ -133,7 +133,7 @@ const PaymentContent = () => {
 
   if (error || !item) {
     return (
-      <p className="p-8 text-center text-red-600">
+      <p className="p-8 text-center text-red-600 dark:text-red-400">
         {error || "Menu item not found."}
       </p>
     );

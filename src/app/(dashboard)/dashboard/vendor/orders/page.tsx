@@ -120,7 +120,7 @@ export default function VendorOrdersPage() {
   }
 
   if (error) {
-    return <p className="p-6 text-red-600">{error}</p>;
+    return <p className="p-6 text-red-600 dark:text-red-400">{error}</p>;
   }
 
   return (
@@ -180,21 +180,21 @@ export default function VendorOrdersPage() {
 
                   <p className="text-sm">
                     Payment:{" "}
-                    <span className="text-green-600">Paid</span>
+                    <span className="text-green-600 dark:text-green-400">Paid</span>
                   </p>
 
                   <p className="text-sm">
                     Order Status:{" "}
                     {order.orderStatus === "completed" ? (
-                      <span className="font-semibold text-green-600">
+                      <span className="font-semibold text-green-600 dark:text-green-400">
                         Order Completed
                       </span>
                     ) : order.orderStatus === "rejected" ? (
-                      <span className="font-semibold text-red-600">
+                      <span className="font-semibold text-red-600 dark:text-red-400">
                         Rejected
                       </span>
                     ) : (
-                      <span className="font-semibold text-orange-600">
+                      <span className="font-semibold text-orange-600 dark:text-orange-400">
                         Pending
                       </span>
                     )}

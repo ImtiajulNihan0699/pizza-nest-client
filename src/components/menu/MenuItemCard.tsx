@@ -20,8 +20,8 @@ const MenuItemCard = ({ item, variant }: MenuItemCardProps) => {
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-ink/10 bg-surface shadow-sm transition-shadow hover:shadow-md">
-      <div className="relative h-44 w-full bg-ink/5">
+    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-ink/10 bg-surface shadow-sm transition-shadow hover:shadow-md">
+      <div className="relative h-44 w-full shrink-0 bg-ink/5">
         <Image
           src={item.image}
           alt={item.name}
@@ -31,7 +31,7 @@ const MenuItemCard = ({ item, variant }: MenuItemCardProps) => {
         />
       </div>
 
-      <div className="p-4">
+      <div className="flex flex-1 flex-col p-4">
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-heading text-lg font-semibold text-ink">
             {item.name}
@@ -53,7 +53,7 @@ const MenuItemCard = ({ item, variant }: MenuItemCardProps) => {
         </div>
 
         {/* Conditional actions */}
-        <div className="mt-4 flex gap-2">
+        <div className="mt-auto flex gap-2 pt-4">
           {variant === "vendor" ? (
             <>
               <button

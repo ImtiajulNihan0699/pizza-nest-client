@@ -48,7 +48,7 @@ export default function MyOrdersPage() {
   }
 
   if (error) {
-    return <p className="p-6 text-red-600">{error}</p>;
+    return <p className="p-6 text-red-600 dark:text-red-400">{error}</p>;
   }
 
   return (
@@ -105,18 +105,18 @@ export default function MyOrdersPage() {
                   </td>
 
                   <td className="p-4">
-                    <span className="text-green-600">
+                    <span className="text-green-600 dark:text-green-400">
                       Paid
                     </span>
                   </td>
 
                   <td className="p-4">
                     {order.orderStatus === "completed" ? (
-                      <span className="font-medium text-green-600">
+                      <span className="font-medium text-green-600 dark:text-green-400">
                         Order Completed
                       </span>
                     ) : (
-                      <span className="font-medium text-orange-600">
+                      <span className="font-medium text-orange-600 dark:text-orange-400">
                         Pending
                       </span>
                     )}

@@ -68,7 +68,7 @@ export default function CustomerDashboardPage() {
   }
 
   if (error) {
-    return <p className="p-6 text-red-600">{error}</p>;
+    return <p className="p-6 text-red-600 dark:text-red-400">{error}</p>;
   }
 
   const totalOrders = orders.length;
@@ -87,17 +87,17 @@ export default function CustomerDashboardPage() {
     {
       title: "Total Orders",
       value: totalOrders,
-      color: "text-blue-600",
+      color: "text-blue-600 dark:text-blue-400",
     },
     {
       title: "Pending Orders",
       value: pendingOrders,
-      color: "text-orange-600",
+      color: "text-orange-600 dark:text-orange-400",
     },
     {
       title: "Completed Orders",
       value: completedOrders,
-      color: "text-green-600",
+      color: "text-green-600 dark:text-green-400",
     },
   ];
 
@@ -210,11 +210,11 @@ export default function CustomerDashboardPage() {
 
                     <td className="p-4">
                       {order.orderStatus === "completed" ? (
-                        <span className="font-medium text-green-600">
+                        <span className="font-medium text-green-600 dark:text-green-400">
                           Completed
                         </span>
                       ) : (
-                        <span className="font-medium text-orange-600">
+                        <span className="font-medium text-orange-600 dark:text-orange-400">
                           Pending
                         </span>
                       )}

@@ -67,7 +67,7 @@ export default function VendorDashboardPage() {
   }
 
   if (error) {
-    return <p className="p-6 text-red-600">{error}</p>;
+    return <p className="p-6 text-red-600 dark:text-red-400">{error}</p>;
   }
 
   const totalOrders = orders.length;
@@ -87,26 +87,26 @@ export default function VendorDashboardPage() {
     {
       title: "Total Orders",
       value: totalOrders,
-      color: "text-blue-600",
-      background: "bg-blue-50",
+      color: "text-blue-600 dark:text-blue-400",
+      background: "bg-blue-50 dark:bg-blue-500/15",
     },
     {
       title: "Pending Orders",
       value: pendingOrders,
-      color: "text-orange-600",
-      background: "bg-orange-50",
+      color: "text-orange-600 dark:text-orange-400",
+      background: "bg-orange-50 dark:bg-orange-500/15",
     },
     {
       title: "Completed Orders",
       value: completedOrders,
-      color: "text-green-600",
-      background: "bg-green-50",
+      color: "text-green-600 dark:text-green-400",
+      background: "bg-green-50 dark:bg-green-500/15",
     },
     {
       title: "Rejected Orders",
       value: rejectedOrders,
-      color: "text-red-600",
-      background: "bg-red-50",
+      color: "text-red-600 dark:text-red-400",
+      background: "bg-red-50 dark:bg-red-500/15",
     },
   ];
 
@@ -204,15 +204,15 @@ export default function VendorDashboardPage() {
 
                     <td className="p-4">
                       {order.orderStatus === "completed" ? (
-                        <span className="font-medium text-green-600">
+                        <span className="font-medium text-green-600 dark:text-green-400">
                           Completed
                         </span>
                       ) : order.orderStatus === "rejected" ? (
-                        <span className="font-medium text-red-600">
+                        <span className="font-medium text-red-600 dark:text-red-400">
                           Rejected
                         </span>
                       ) : (
-                        <span className="font-medium text-orange-600">
+                        <span className="font-medium text-orange-600 dark:text-orange-400">
                           Pending
                         </span>
                       )}

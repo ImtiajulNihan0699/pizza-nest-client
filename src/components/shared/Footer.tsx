@@ -17,6 +17,14 @@ const getCurrentYear = async () => {
   return new Date().getFullYear();
 };
 
+/** Address, phone, email and opening hours, in one compact row. */
+const contactItems = [
+  { icon: MapPin, label: siteConfig.contact.address, href: null },
+  { icon: Phone, label: siteConfig.contact.phone, href: siteConfig.contact.phoneHref },
+  { icon: Mail, label: siteConfig.contact.email, href: siteConfig.contact.emailHref },
+  { icon: Clock, label: siteConfig.contact.hours, href: null },
+];
+
 const Footer = async () => {
   const year = await getCurrentYear();
 
@@ -29,42 +37,22 @@ const Footer = async () => {
       />
 
       <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-12 lg:grid-cols-12">
-          {/* Brand + description */}
+        {/* Brand on the left, the three link groups on the right. */}
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <Logo />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">
               {siteConfig.description}
             </p>
-
-            <ul className="mt-6 flex items-center gap-3">
-              {socialLinks.map((social) => {
-                const Icon = brandIcons[social.icon];
-                return (
-                  <li key={social.label}>
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${siteConfig.name} on ${social.label}`}
-                      className="inline-flex size-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors outline-none hover:border-ember/60 hover:bg-ember/15 hover:text-crust focus-visible:ring-2 focus-visible:ring-ember/70 focus-visible:ring-offset-2 focus-visible:ring-offset-shell"
-                    >
-                      <Icon className="size-4.5" />
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
           </div>
 
-          {/* Navigation columns */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-5">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8 lg:gap-10">
             {footerNavGroups.map((group) => (
               <nav key={group.title} aria-label={group.title}>
-                <h3 className="text-sm font-semibold tracking-wide text-white uppercase">
+                <h3 className="text-xs font-semibold tracking-widest text-white/90 uppercase">
                   {group.title}
                 </h3>
-                <ul className="mt-4 space-y-3">
+                <ul className="mt-4 space-y-2.5">
                   {group.links.map((link) => (
                     <li key={`${group.title}-${link.href}-${link.label}`}>
                       <Link
@@ -79,51 +67,54 @@ const Footer = async () => {
               </nav>
             ))}
           </div>
+        </div>
 
-          {/* Contact */}
-          <div className="lg:col-span-3">
-            <h3 className="text-sm font-semibold tracking-wide text-white uppercase">
-              Get in touch
-            </h3>
-            <ul className="mt-4 space-y-4 text-sm">
-              <li className="flex gap-3">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-ember" />
-                <span className="text-white/60">{siteConfig.contact.address}</span>
+        {/* Contact details and social, sharing one quiet band. */}
+        <div className="mt-12 flex flex-col gap-6 border-t border-white/10 pt-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <ul className="grid gap-3 text-sm sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center lg:gap-x-7 lg:gap-y-2">
+            {contactItems.map((item) => (
+              <li key={item.label} className="flex items-center gap-2.5">
+                <item.icon className="size-4 shrink-0 text-ember" />
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    className="text-white/60 transition-colors hover:text-crust"
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <span className="text-white/60">{item.label}</span>
+                )}
               </li>
-              <li className="flex gap-3">
-                <Phone className="mt-0.5 size-4 shrink-0 text-ember" />
-                <a
-                  href={siteConfig.contact.phoneHref}
-                  className="text-white/60 transition-colors hover:text-crust"
-                >
-                  {siteConfig.contact.phone}
-                </a>
-              </li>
-              <li className="flex gap-3">
-                <Mail className="mt-0.5 size-4 shrink-0 text-ember" />
-                <a
-                  href={siteConfig.contact.emailHref}
-                  className="text-white/60 transition-colors hover:text-crust"
-                >
-                  {siteConfig.contact.email}
-                </a>
-              </li>
-              <li className="flex gap-3">
-                <Clock className="mt-0.5 size-4 shrink-0 text-ember" />
-                <span className="text-white/60">{siteConfig.contact.hours}</span>
-              </li>
-            </ul>
-          </div>
+            ))}
+          </ul>
+
+          <ul className="flex shrink-0 items-center gap-2">
+            {socialLinks.map((social) => {
+              const Icon = brandIcons[social.icon];
+              return (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${siteConfig.name} on ${social.label}`}
+                    className="inline-flex size-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors outline-none hover:border-ember/60 hover:bg-ember/15 hover:text-crust focus-visible:ring-2 focus-visible:ring-ember/70 focus-visible:ring-offset-2 focus-visible:ring-offset-shell"
+                  >
+                    <Icon className="size-4" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 sm:flex-row">
           <p className="text-xs text-white/50">
             &copy; {year} {siteConfig.name}. All rights reserved.
           </p>
-          <p className="text-xs text-white/40">
-            {siteConfig.tagline}
-          </p>
+          <p className="text-xs text-white/40">{siteConfig.tagline}</p>
         </div>
       </div>
     </footer>

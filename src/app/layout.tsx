@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toast"
 import InlineScript from "@/components/shared/InlineScript";
@@ -11,6 +11,13 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+// Headings only. A slightly rounder, warmer face than the body text, which
+// suits a food brand and keeps headings distinct from paragraphs.
+const headingSans = Plus_Jakarta_Sans({
+  variable: "--font-heading-sans",
   subsets: ["latin"],
 });
 
@@ -32,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${headingSans.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

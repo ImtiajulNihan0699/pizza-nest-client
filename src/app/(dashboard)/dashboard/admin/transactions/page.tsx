@@ -59,7 +59,7 @@ export default function TransactionsPage() {
       ) : (
         <div className="overflow-x-auto rounded-lg border">
           <table className="w-full text-left text-sm">
-            <thead className="bg-gray-100">
+            <thead className="bg-muted">
               <tr>
                 <th className="p-3">Vendor</th>
                 <th className="p-3">Email</th>
@@ -80,7 +80,7 @@ export default function TransactionsPage() {
                     {transaction.payment_intent || transaction.sessionId}
                   </td>
                   <td className="p-3">
-                    <span className="rounded-full bg-green-100 px-3 py-1 text-green-700">
+                    <span className="rounded-full bg-green-100 dark:bg-green-500/20 px-3 py-1 text-green-700 dark:text-green-400">
                       {transaction.payment_status}
                     </span>
                   </td>

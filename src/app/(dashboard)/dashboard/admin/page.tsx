@@ -80,7 +80,7 @@ export default function AdminDashboardPage() {
 
   if (error) {
     return (
-      <div className="p-6 text-red-600">
+      <div className="p-6 text-red-600 dark:text-red-400">
         <p>{error}</p>
       </div>
     );
@@ -103,17 +103,17 @@ export default function AdminDashboardPage() {
     {
       title: "Total Users",
       value: totalUsers,
-      color: "bg-blue-50 text-blue-700",
+      color: "bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-400",
     },
     {
       title: "Total Vendors",
       value: totalVendors,
-      color: "bg-orange-50 text-orange-700",
+      color: "bg-orange-50 dark:bg-orange-500/15 text-orange-700 dark:text-orange-400",
     },
     {
       title: "Total Customers",
       value: totalCustomers,
-      color: "bg-green-50 text-green-700",
+      color: "bg-green-50 dark:bg-green-500/15 text-green-700 dark:text-green-400",
     },
     {
       title: "Total Menu Items",
@@ -123,12 +123,12 @@ export default function AdminDashboardPage() {
     {
       title: "Pending Approvals",
       value: pendingMenuItems,
-      color: "bg-yellow-50 text-yellow-700",
+      color: "bg-yellow-50 dark:bg-yellow-500/15 text-yellow-700 dark:text-yellow-400",
     },
     {
       title: "Subscription Transactions",
       value: transactions.length,
-      color: "bg-red-50 text-red-700",
+      color: "bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400",
     },
   ];
 
@@ -136,7 +136,7 @@ export default function AdminDashboardPage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl font-bold">Admin Overview</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <p className="mt-1 text-sm text-ink-muted">
           Monitor users, menu items, and vendor subscriptions.
         </p>
       </div>
@@ -175,7 +175,7 @@ export default function AdminDashboardPage() {
 
           <Link
             href="/dashboard/admin/transactions"
-            className="rounded-lg border border-gray-300 px-5 py-3 text-sm font-medium hover:bg-gray-50"
+            className="rounded-lg border border-border px-5 py-3 text-sm font-medium hover:bg-muted"
           >
             View Transactions
           </Link>
@@ -198,13 +198,13 @@ export default function AdminDashboardPage() {
         </div>
 
         {recentTransactions.length === 0 ? (
-          <div className="rounded-xl border p-6 text-center text-sm text-gray-500">
+          <div className="rounded-xl border p-6 text-center text-sm text-ink-muted">
             No subscription transactions found.
           </div>
         ) : (
           <div className="overflow-x-auto rounded-xl border">
             <table className="w-full text-left text-sm">
-              <thead className="bg-gray-50">
+              <thead className="bg-muted">
                 <tr>
                   <th className="p-4">Vendor</th>
                   <th className="p-4">Email</th>
@@ -225,7 +225,7 @@ export default function AdminDashboardPage() {
                     </td>
 
                     <td className="p-4">
-                      <span className="rounded-full bg-green-50 px-3 py-1 text-xs font-medium text-green-700">
+                      <span className="rounded-full bg-green-50 dark:bg-green-500/15 px-3 py-1 text-xs font-medium text-green-700 dark:text-green-400">
                         {transaction.payment_status}
                       </span>
                     </td>

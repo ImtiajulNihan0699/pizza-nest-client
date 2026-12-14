@@ -114,7 +114,7 @@ const AdminUsers = () => {
                   <select
                     defaultValue={user.role}
                     aria-label={`Role for ${user.name}`}
-                    className="h-9 rounded-lg border border-ink/15 bg-shell px-2 text-sm text-ink"
+                    className="h-9 rounded-lg border border-ink/15 bg-surface px-2 text-sm text-ink"
                   >
                     {roles.map((name) => (
                       <option key={name} value={name}>
@@ -147,7 +147,7 @@ const AdminUsers = () => {
                 <td className="px-4 py-3 text-right">
                   <button
                     type="button"
-                    className="h-9 rounded-lg border border-red-500/40 px-3 text-xs font-semibold text-red-600 hover:bg-red-500/10"
+                    className="h-9 rounded-lg border border-red-500/40 px-3 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:bg-red-500/150/10 dark:text-red-400"
                   >
                     Block
                   </button>
