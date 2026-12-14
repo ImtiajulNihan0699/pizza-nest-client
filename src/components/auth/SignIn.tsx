@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 import GoogleAuthButton from "@/components/auth/GoogleAuthButton";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,14 @@ import { signIn } from "@/lib/auth-client";
 
 const SignIn = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  // proxy.ts puts the page the visitor was trying to open in ?redirect=.
+  // Only our own paths are accepted, so the value cannot send anyone to
+  // another website after signing in.
+  const requested = searchParams.get("redirect") ?? "";
+  const redirectTo =
+    requested.startsWith("/") && !requested.startsWith("//") ? requested : "/";
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -43,7 +51,7 @@ const SignIn = () => {
         type: "success",
       });
 
-      router.push("/");
+      router.push(redirectTo);
       router.refresh();
     } catch {
       // The request never completed, e.g. the server is down or offline.

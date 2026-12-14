@@ -3,6 +3,10 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+import { useSession } from "@/lib/auth-client";
+import { toast } from "@/components/ui/toast";
 
 import type { MenuItem } from "@/lib/api";
 import EditMenuItemDialog from "./EditMenuItemDialog";
@@ -18,6 +22,27 @@ const MenuItemCard = ({ item, variant }: MenuItemCardProps) => {
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+
+  const { data: session, isPending } = useSession();
+  const router = useRouter();
+
+  const handleSeeDetails = () => {
+    if (isPending) return;
+
+    if (!session?.user) {
+      toast.add({
+        title: "Sign in required",
+        description:
+          "Please sign in or create an account before viewing item details.",
+        type: "error",
+      });
+
+      router.push("/signin");
+      return;
+    }
+
+    setIsDetailsOpen(true);
+  };
 
   return (
     <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-ink/10 bg-surface shadow-sm transition-shadow hover:shadow-md">
@@ -75,8 +100,9 @@ const MenuItemCard = ({ item, variant }: MenuItemCardProps) => {
           ) : (
             <button
               type="button"
-              onClick={() => setIsDetailsOpen(true)}
-              className="w-full rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+              onClick={handleSeeDetails}
+              disabled={isPending}
+              className="w-full rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
               See Details
             </button>
