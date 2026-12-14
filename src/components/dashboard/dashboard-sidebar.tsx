@@ -48,6 +48,11 @@ const dashboardItemsByRole = {
       href: "/dashboard/admin/transactions",
       icon: Receipt,
     },
+    {
+      title: "Profile Settings",
+      href: "/dashboard/profile",
+      icon: UserRound,
+    },
   ],
 
   vendor: [
@@ -163,7 +168,9 @@ export function DashboardSidebar() {
         {user ? (
           <div className="flex items-center gap-2 px-2 py-1.5">
             <Avatar className="size-8">
-              {user.image ? <AvatarImage src={user.image} alt={user.name} /> : null}
+              {user.image ? (
+                <AvatarImage src={user.image} alt={user.name} />
+              ) : null}
               <AvatarFallback className="bg-brand text-xs text-white">
                 {getInitials(user.name)}
               </AvatarFallback>

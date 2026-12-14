@@ -286,3 +286,79 @@ export async function rejectCustomerOrder(
   }
 }
 
+
+/**
+ * Loads the signed-in user's saved phone and address.
+ */
+export async function getUserProfile() {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) {
+    throw new Error("Please sign in to view your profile.");
+  }
+
+  const user = await db.collection("user").findOne(
+    { _id: new ObjectId(session.user.id) },
+    { projection: { phone: 1, address: 1 } },
+  );
+
+  if (!user) {
+    throw new Error("User profile not found.");
+  }
+
+  return {
+    phone: user.phone ?? "",
+    address: user.address ?? "",
+  };
+}
+
+
+/**
+ * Updates the signed-in user's phone number and address.
+ * The user ID comes from the verified Better Auth session.
+ */
+export async function updateUserProfile(data: {
+  phone: string;
+  address: string;
+}) {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) {
+    throw new Error("Please sign in to update your profile.");
+  }
+
+  const phone = data.phone.trim();
+  const address = data.address.trim();
+
+  if (phone.length > 30) {
+    throw new Error("Phone number is too long.");
+  }
+
+  if (address.length > 300) {
+    throw new Error("Address is too long.");
+  }
+
+  const result = await db.collection("user").updateOne(
+    { _id: new ObjectId(session.user.id) },
+    {
+      $set: {
+        phone,
+        address,
+        updatedAt: new Date(),
+      },
+    },
+  );
+
+  if (result.matchedCount === 0) {
+    throw new Error("User profile not found.");
+  }
+
+  return {
+    success: true,
+    message: "Profile updated successfully.",
+  };
+}
