@@ -58,7 +58,6 @@ PizzaNest is a full-stack food ordering platform that connects customers with fo
 - MongoDB
 - Stripe
 - Lucide React
-- Motion
 
 ### Backend (Server)
 - Node.js
