@@ -1,36 +1,222 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PizzaNest 🍕
+### Your Cravings, Our Delivery.
 
-## Getting Started
+PizzaNest is a full-stack food ordering platform that connects customers with food vendors. Customers can explore menus, place orders, and track their order status, while vendors can manage their restaurants, menu items, and customer orders. Administrators can manage users, review menu submissions, and monitor platform transactions.
 
-First, run the development server:
+## 🌐 Project Links
+
+- **Live Website:** [Add Live Website URL]
+- **Client Repository:** [Add Client GitHub Repository URL]
+- **Server Repository:** [Add Server GitHub Repository URL]
+
+## ✨ Key Features
+
+### Customer
+- Browse available and approved menu items.
+- Search and filter menu items by category.
+- View menu item details.
+- Add items to orders and place orders.
+- View personal order history and order status.
+- Manage profile information.
+
+### Vendor
+- Access a dedicated vendor dashboard.
+- Add, edit, and delete menu items.
+- Upload menu images using ImgBB.
+- Manage incoming customer orders.
+- Approve or reject customer orders.
+- View subscription and transaction information.
+- Free plan supports up to 3 menu items.
+- Upgrade to Premium for unlimited menu items through Stripe.
+
+### Admin
+- Access a dedicated admin dashboard.
+- View and manage registered users.
+- Update user roles.
+- Review and approve or reject vendor menu items.
+- View platform transactions.
+- Manage platform activities.
+
+### General
+- Email and password authentication.
+- Google authentication.
+- Role-based access for customers, vendors, and administrators.
+- JWT-based API authentication and authorization.
+- Responsive user interface.
+- Light and dark theme support.
+
+## 🛠️ Technology Stack
+
+### Frontend (Client)
+- Next.js 16.5.1
+- React
+- React DOM
+- TypeScript
+- Tailwind CSS
+- Shadcn UI
+- Better Auth
+- MongoDB
+- Stripe
+- Lucide React
+- Motion
+
+### Backend (Server)
+- Node.js
+- Express.js
+- MongoDB
+- Better Auth JWT integration
+- JOSE
+- Stripe
+- CORS
+- Dotenv
+
+### Other Tools and Services
+- MongoDB Atlas — Database hosting
+- ImgBB — Image hosting
+- Stripe — Vendor subscription payments
+- Google OAuth — Social authentication
+- Git and GitHub — Version control
+
+## 📦 Installation
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js (v24.18.0 or compatible)
+- npm
+- Git
+- MongoDB Atlas account
+- Google OAuth credentials
+- ImgBB API key
+- Stripe account (for vendor subscriptions)
+
+### 1. Clone the repositories
+
+Clone the frontend:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <CLIENT_REPOSITORY_URL>
+cd pizzanest-client
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Clone the backend in a separate directory:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+git clone <SERVER_REPOSITORY_URL>
+cd pizzanest-server
+npm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 2. Configure Environment Variables
 
-## Learn More
+Create a `.env.local` file in the frontend root directory and a `.env` file in the backend root directory.
 
-To learn more about Next.js, take a look at the following resources:
+**Frontend environment variables:**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```env
+DB_URL=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+NEXT_PUBLIC_SERVER_URL=
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Backend environment variables:**
 
-## Deploy on Vercel
+```env
+DB_URL=
+CLIENT_URL=
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+IMAGEBB_API_KEY=
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Replace the empty values with your own credentials.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Do not commit environment files containing secret credentials to GitHub.
+
+### 3. Run the Backend Locally
+
+Open a terminal and navigate to the backend project:
+
+```bash
+cd pizzanest-server
+npm install
+nodemon index.js
+```
+
+The backend server should start on the configured local port (the frontend development configuration uses port 5000).
+
+### 4. Run the Frontend Locally
+
+Open another terminal and navigate to the frontend project:
+
+```bash
+cd pizzanest-client
+npm install
+npm run dev
+```
+
+Open your browser and visit:
+
+```text
+http://localhost:3000
+```
+
+Make sure both frontend and backend servers are running while using the application.
+
+## 🔐 Authentication and Authorization
+
+PizzaNest uses Better Auth for user authentication and JWT for securing protected backend API endpoints.
+
+The platform supports three user roles:
+
+- **Customer:** Can browse menus and manage personal orders.
+- **Vendor:** Can manage menu items and customer orders.
+- **Admin:** Can manage users, menu submissions, and platform transactions.
+
+Protected backend routes verify JWT tokens and enforce role-based permissions.
+
+## 💳 Payment Integration
+
+Stripe is integrated for vendor Premium subscriptions.
+
+- Free vendors can manage up to three menu items.
+- Premium vendors can add unlimited menu items.
+- Subscription payment verification is handled by the backend.
+
+Customer ordering and payment flow is handled separately from the vendor subscription payment integration.
+
+## 📁 Project Structure
+
+The project is organized into two separate repositories:
+
+```text
+PizzaNest/
+│
+├── pizzanest-client/
+│   ├── src/
+│   │   ├── app/
+│   │   ├── components/
+│   │   └── lib/
+│   ├── public/
+│   ├── package.json
+│   └── ...
+│
+└── pizzanest-server/
+    ├── config/
+    ├── middleware/
+    ├── routes/
+    │   ├── admin/
+    │   ├── customer/
+    │   └── vendor/
+    ├── index.js
+    ├── package.json
+    └── ...
+```
+
+## 👨‍💻 Developer
+
+**PizzaNest** is a full-stack web development project built with Next.js, Express.js, MongoDB, and modern web technologies.
+
