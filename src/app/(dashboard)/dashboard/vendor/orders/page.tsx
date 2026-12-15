@@ -216,7 +216,7 @@ export default function VendorOrdersPage() {
                           handleOrderAction(order._id, "approve")
                         }
                         disabled={processingId !== null}
-                        className="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
+                        className="rounded-lg bg-green-700 px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {processingId === order._id
                           ? "Please wait..."

@@ -62,6 +62,11 @@
 }
 
 :root {
+  /* Tells the browser which palette to paint native controls with: the
+     option list of a <select>, number spinners, scrollbars and autofill.
+     Without it those stay light while the rest of the page turns dark. */
+  color-scheme: light;
+
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -73,7 +78,8 @@
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  /* 0.556 measured 4.34:1 on bg-muted, just under the 4.5:1 AA needs. */
+  --muted-foreground: oklch(0.54 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
@@ -95,7 +101,9 @@
   --crust: oklch(0.84 0.118 76);
   --cream: oklch(0.972 0.019 85);
   --ink: oklch(0.172 0.016 45);
-  --ink-muted: oklch(0.58 0.022 55);
+  /* Secondary text, used in 89 places. At 0.58 it measured 3.95:1 on
+     bg-muted and 3.97:1 on bg-cream, under AA for body text. */
+  --ink-muted: oklch(0.54 0.022 55);
   /* Cards and inputs. White in light mode, dark warm grey in dark mode. */
   --surface: oklch(1 0 0);
   /* Navbar, footer and sidebar header. Stays dark in BOTH modes, because the
@@ -112,6 +120,8 @@
 }
 
 .dark {
+  color-scheme: dark;
+
   --background: oklch(0.19 0.013 48);
   --foreground: oklch(0.96 0.011 85);
   --card: oklch(0.24 0.015 48);

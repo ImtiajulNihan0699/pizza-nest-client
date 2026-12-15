@@ -115,7 +115,7 @@ const SignIn = () => {
         <Button
           type="submit"
           disabled={loading}
-          className="h-11 w-full rounded-xl bg-linear-to-r from-brand to-ember text-sm font-semibold text-white hover:brightness-110"
+          className="h-11 w-full rounded-xl bg-linear-to-r from-brand to-brand-dark text-sm font-semibold text-white hover:brightness-110"
         >
           {loading ? "Signing in..." : "Sign In"}
         </Button>

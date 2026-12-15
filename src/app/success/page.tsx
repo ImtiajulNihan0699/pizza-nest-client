@@ -78,7 +78,7 @@ export default async function Success({
       )}
       <Link
         href="/dashboard/vendor"
-        className="mt-6 inline-flex h-11 items-center rounded-xl bg-linear-to-r from-brand to-ember px-6 text-sm font-semibold text-white hover:brightness-110"
+        className="mt-6 inline-flex h-11 items-center rounded-xl bg-linear-to-r from-brand to-brand-dark px-6 text-sm font-semibold text-white hover:brightness-110"
       >
         Back to dashboard
       </Link>

@@ -189,7 +189,7 @@ const AddItemForm = () => {
         onSubmit={handleSubmit}
         className="mt-6 rounded-2xl border border-ink/10 bg-surface p-5 shadow-sm sm:p-7"
       >
-        <div className="h-1.5 w-16 rounded-full bg-linear-to-r from-brand to-ember" />
+        <div className="h-1.5 w-16 rounded-full bg-linear-to-r from-brand to-brand-dark" />
 
         {/* One column on phones, two from the small breakpoint up. */}
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -300,7 +300,7 @@ const AddItemForm = () => {
         <Button
           type="submit"
           disabled={saving || uploading}
-          className="mt-7 h-11 w-full rounded-xl bg-linear-to-r from-brand to-ember text-sm font-semibold text-white hover:brightness-110 sm:w-auto sm:px-8"
+          className="mt-7 h-11 w-full rounded-xl bg-linear-to-r from-brand to-brand-dark text-sm font-semibold text-white hover:brightness-110 sm:w-auto sm:px-8"
         >
           {saving ? "Adding item..." : "Add Item"}
         </Button>

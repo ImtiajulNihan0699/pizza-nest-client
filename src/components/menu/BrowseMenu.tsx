@@ -110,7 +110,7 @@ const BrowseMenu = () => {
         />
         <button
           type="submit"
-          className="shrink-0 rounded-xl bg-linear-to-r from-brand to-ember px-6 py-3 text-sm font-semibold text-white hover:brightness-110"
+          className="shrink-0 rounded-xl bg-linear-to-r from-brand to-brand-dark px-6 py-3 text-sm font-semibold text-white hover:brightness-110"
         >
           Search
         </button>

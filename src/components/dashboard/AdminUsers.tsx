@@ -199,7 +199,7 @@ const AdminUsers = () => {
                 <td className="px-4 py-3 text-right">
                   <button
                     type="button"
-                    className="h-9 rounded-lg border border-red-500/40 px-3 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:bg-red-500/150/10 dark:text-red-400"
+                    className="h-9 rounded-lg border border-red-500/40 px-3 text-xs font-semibold text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-500/15"
                   >
                     Block
                   </button>

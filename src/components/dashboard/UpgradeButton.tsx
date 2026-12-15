@@ -93,7 +93,7 @@ const UpgradeButton = () => {
       className={
         premium
           ? "mt-7 h-11 w-full cursor-not-allowed rounded-xl bg-ink/10 text-sm font-semibold text-ink-muted"
-          : "mt-7 h-11 w-full rounded-xl bg-linear-to-r from-brand to-ember text-sm font-semibold text-white hover:brightness-110 disabled:opacity-70"
+          : "mt-7 h-11 w-full rounded-xl bg-linear-to-r from-brand to-brand-dark text-sm font-semibold text-white hover:brightness-110 disabled:opacity-70"
       }
     >
       {premium

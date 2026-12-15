@@ -122,7 +122,7 @@ export default function AdminDashboardPage() {
     {
       title: "Total Menu Items",
       value: totalMenuItems,
-      color: "bg-purple-50 text-purple-700",
+      color: "bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300",
     },
     {
       title: "Pending Approvals",
@@ -165,14 +165,14 @@ export default function AdminDashboardPage() {
         <div className="flex flex-wrap gap-3">
           <Link
             href="/dashboard/admin/users"
-            className="rounded-lg bg-[#C62828] px-5 py-3 text-sm font-medium text-white hover:bg-red-800"
+            className="rounded-lg bg-brand-dark px-5 py-3 text-sm font-medium text-white hover:brightness-110"
           >
             Manage Users
           </Link>
 
           <Link
             href="/dashboard/admin/menu-items"
-            className="rounded-lg bg-[#F57C00] px-5 py-3 text-sm font-medium text-white hover:bg-orange-700"
+            className="rounded-lg bg-orange-700 px-5 py-3 text-sm font-medium text-white hover:brightness-110"
           >
             Manage Menu Items
           </Link>
@@ -195,7 +195,7 @@ export default function AdminDashboardPage() {
 
           <Link
             href="/dashboard/admin/transactions"
-            className="text-sm font-medium text-[#C62828] hover:underline"
+            className="text-sm font-medium text-brand hover:underline"
           >
             View All
           </Link>

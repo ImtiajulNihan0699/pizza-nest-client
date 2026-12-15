@@ -83,7 +83,7 @@ const EditMenuItemDialog = ({
               onChange={(e) =>
                 setFormData({ ...formData, name: e.target.value })
               }
-              className="w-full rounded-lg border p-2"
+              className="w-full rounded-lg border border-ink/15 bg-surface p-2 text-ink placeholder:text-ink-muted"
             />
           </div>
 
@@ -96,7 +96,7 @@ const EditMenuItemDialog = ({
               onChange={(e) =>
                 setFormData({ ...formData, description: e.target.value })
               }
-              className="w-full rounded-lg border p-2"
+              className="w-full rounded-lg border border-ink/15 bg-surface p-2 text-ink placeholder:text-ink-muted"
               rows={3}
             />
           </div>
@@ -113,7 +113,7 @@ const EditMenuItemDialog = ({
                   price: Number(e.target.value),
                 })
               }
-              className="w-full rounded-lg border p-2"
+              className="w-full rounded-lg border border-ink/15 bg-surface p-2 text-ink placeholder:text-ink-muted"
             />
           </div>
 
@@ -126,7 +126,7 @@ const EditMenuItemDialog = ({
               onChange={(e) =>
                 setFormData({ ...formData, category: e.target.value })
               }
-              className="w-full rounded-lg border p-2"
+              className="w-full rounded-lg border border-ink/15 bg-surface p-2 text-ink placeholder:text-ink-muted"
             >
               <option value="Pizza">Pizza</option>
               <option value="Burgers">Burgers</option>
@@ -144,7 +144,7 @@ const EditMenuItemDialog = ({
               onChange={(e) =>
                 setFormData({ ...formData, image: e.target.value })
               }
-              className="w-full rounded-lg border p-2"
+              className="w-full rounded-lg border border-ink/15 bg-surface p-2 text-ink placeholder:text-ink-muted"
             />
           </div>
         </div>
@@ -154,7 +154,7 @@ const EditMenuItemDialog = ({
             type="button"
             onClick={() => onOpenChange(false)}
             disabled={isSaving}
-            className="rounded-lg border px-4 py-2 text-sm"
+            className="rounded-lg border border-ink/15 px-4 py-2 text-sm text-ink"
           >
             Cancel
           </button>

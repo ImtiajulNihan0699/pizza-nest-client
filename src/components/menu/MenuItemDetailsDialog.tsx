@@ -4,6 +4,8 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import type { MenuItem } from "@/lib/api";
+import { useSession } from "@/lib/auth-client";
+import { toast } from "@/components/ui/toast";
 
 import {
   Dialog,
@@ -26,12 +28,22 @@ const MenuItemDetailsDialog = ({
   onOpenChange,
 }: MenuItemDetailsDialogProps) => {
   const router = useRouter();
+  const { data: session } = useSession();
 
-  const handleOrderNow = () => {
-    onOpenChange(false);
+const handleOrderNow = () => {
+  if (session?.user?.role !== "customer") {
+    toast.add({
+      title: "Order not allowed",
+      description: "Only customers can place orders.",
+      type: "error",
+    });
 
-    router.push(`/makepayment?itemId=${item._id}`);
-  };
+    return;
+  }
+
+  onOpenChange(false);
+  router.push(`/makepayment?itemId=${item._id}`);
+};
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

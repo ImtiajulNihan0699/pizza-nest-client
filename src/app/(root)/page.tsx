@@ -162,7 +162,7 @@ const HomePage = () => {
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link
                 href={routes.menu}
-                className="inline-flex h-12 items-center justify-center rounded-full bg-linear-to-r from-brand to-ember px-7 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-ember/70 focus-visible:ring-offset-2 focus-visible:ring-offset-shell"
+                className="inline-flex h-12 items-center justify-center rounded-full bg-linear-to-r from-brand to-brand-dark px-7 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-ember/70 focus-visible:ring-offset-2 focus-visible:ring-offset-shell"
               >
                 Browse Menu
               </Link>
@@ -367,7 +367,7 @@ const HomePage = () => {
           <div className="mt-10">
             <Link
               href={routes.menu}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-linear-to-r from-brand to-ember px-7 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-linear-to-r from-brand to-brand-dark px-7 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
             >
               Start with the menu
               <ArrowRight className="size-4" aria-hidden="true" />
@@ -403,7 +403,7 @@ const HomePage = () => {
           <div className="flex flex-wrap items-center gap-3 lg:justify-end">
             <Link
               href={`${routes.signUp}?role=vendor`}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-linear-to-r from-brand to-ember px-7 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-ember/70 focus-visible:ring-offset-2 focus-visible:ring-offset-shell"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-linear-to-r from-brand to-brand-dark px-7 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-ember/70 focus-visible:ring-offset-2 focus-visible:ring-offset-shell"
             >
               Become a vendor
               <ArrowRight className="size-4" aria-hidden="true" />

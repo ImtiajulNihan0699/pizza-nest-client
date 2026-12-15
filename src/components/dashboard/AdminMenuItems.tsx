@@ -148,11 +148,11 @@ const AdminMenuItems = () => {
 
                 <td className="px-4 py-3">
                   {item.status === "approved" ? (
-                    <span className="rounded-full bg-green-50 dark:bg-green-500/150/10 px-2.5 py-1 text-xs font-semibold text-green-700 dark:text-green-400">
+                    <span className="rounded-full bg-green-50 dark:bg-green-500/15 px-2.5 py-1 text-xs font-semibold text-green-700 dark:text-green-400">
                       Approved
                     </span>
                   ) : item.status === "rejected" ? (
-                    <span className="rounded-full bg-red-50 dark:bg-red-500/150/10 px-2.5 py-1 text-xs font-semibold text-red-600 dark:text-red-400">
+                    <span className="rounded-full bg-red-50 dark:bg-red-500/15 px-2.5 py-1 text-xs font-semibold text-red-700 dark:text-red-300">
                       Rejected
                     </span>
                   ) : (
@@ -168,7 +168,7 @@ const AdminMenuItems = () => {
                       type="button"
                       onClick={() => handleStatus(item._id, "approved")}
                       disabled={busyId === item._id || item.status === "approved"}
-                      className="h-9 rounded-lg bg-linear-to-r from-brand to-ember px-3 text-xs font-semibold text-white hover:brightness-110 disabled:opacity-50"
+                      className="h-9 rounded-lg bg-linear-to-r from-brand to-brand-dark px-3 text-xs font-semibold text-white hover:brightness-110 disabled:opacity-50"
                     >
                       Approve
                     </button>
@@ -176,7 +176,7 @@ const AdminMenuItems = () => {
                       type="button"
                       onClick={() => handleStatus(item._id, "rejected")}
                       disabled={busyId === item._id || item.status === "rejected"}
-                      className="h-9 rounded-lg border border-red-500/40 px-3 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:bg-red-500/150/10 disabled:opacity-50 dark:text-red-400"
+                      className="h-9 rounded-lg border border-red-500/40 px-3 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50 dark:text-red-300 dark:hover:bg-red-500/15"
                     >
                       Reject
                     </button>

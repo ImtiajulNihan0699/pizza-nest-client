@@ -77,7 +77,7 @@ const VendorMenuItems = () => {
           </p>
         </div>
 
-        <AddMenuButton className="rounded-xl bg-linear-to-r from-brand to-ember px-4 py-2 text-sm font-semibold text-white hover:brightness-110">
+        <AddMenuButton className="rounded-xl bg-linear-to-r from-brand to-brand-dark px-4 py-2 text-sm font-semibold text-white hover:brightness-110">
           Add New Item
         </AddMenuButton>
       </div>
@@ -124,7 +124,7 @@ const VendorMenuItems = () => {
           <p className="mt-2 text-sm text-ink-muted">
             Add your first item and it will show up here.
           </p>
-          <AddMenuButton className="mt-5 inline-block rounded-xl bg-linear-to-r from-brand to-ember px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110">
+          <AddMenuButton className="mt-5 inline-block rounded-xl bg-linear-to-r from-brand to-brand-dark px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110">
             Add Menu Item
           </AddMenuButton>
         </div>

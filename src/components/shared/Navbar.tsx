@@ -132,7 +132,7 @@ const Navbar = () => {
               </Link>
               <Link
                 href={routes.signUp}
-                className="inline-flex h-10 items-center justify-center rounded-full bg-linear-to-r from-brand to-ember px-5 text-sm font-semibold text-white hover:brightness-110"
+                className="inline-flex h-10 items-center justify-center rounded-full bg-linear-to-r from-brand to-brand-dark px-5 text-sm font-semibold text-white hover:brightness-110"
               >
                 Sign Up
               </Link>
@@ -221,7 +221,7 @@ const Navbar = () => {
               </Link>
               <Link
                 href={routes.signUp}
-                className="inline-flex h-11 items-center justify-center rounded-full bg-linear-to-r from-brand to-ember text-sm font-semibold text-white hover:brightness-110"
+                className="inline-flex h-11 items-center justify-center rounded-full bg-linear-to-r from-brand to-brand-dark text-sm font-semibold text-white hover:brightness-110"
               >
                 Sign Up
               </Link>

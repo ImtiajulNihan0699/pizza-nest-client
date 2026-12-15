@@ -244,7 +244,7 @@ const SignUp = () => {
 
         <Button
           type="submit"
-          className="h-11 w-full rounded-xl bg-linear-to-r from-brand to-ember text-sm font-semibold text-white hover:brightness-110"
+          className="h-11 w-full rounded-xl bg-linear-to-r from-brand to-brand-dark text-sm font-semibold text-white hover:brightness-110"
           disabled={loading}
         >
           {loading ? "Creating account..." : "Create Account"}
