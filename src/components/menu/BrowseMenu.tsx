@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 
 import MenuItemCard from "@/components/menu/MenuItemCard";
 import { getAllMenuItems, type MenuItem } from "@/lib/api";
+import { MenuCardGridSkeleton } from "@/components/skeletons/PageSkeletons";
 
 // These must match the options in the vendor's Add Menu Item form exactly,
 // because the server compares them against the saved category.
@@ -155,7 +156,9 @@ const BrowseMenu = () => {
 
       {/* Loading state */}
       {loading && (
-        <p className="mt-8 text-sm text-ink-muted">Loading menu...</p>
+        <div className="mt-6">
+          <MenuCardGridSkeleton count={8} />
+        </div>
       )}
 
       {/* Error state */}

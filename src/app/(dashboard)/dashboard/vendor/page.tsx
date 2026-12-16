@@ -6,6 +6,7 @@ import Link from "next/link";
 
 import { useSession } from "@/lib/auth-client";
 import { requireTokenFromClient } from "@/lib/getTokenFromClient";
+import { VendorDashboardSkeleton } from "@/components/skeletons/RouteSkeletons";
 import {
   getVendorOrders,
   type CustomerOrder,
@@ -58,7 +59,7 @@ export default function VendorDashboardPage() {
   }, [isPending, vendorId]);
 
   if (isPending) {
-    return <p className="p-6">Loading dashboard...</p>;
+    return <VendorDashboardSkeleton />;
   }
 
   if (!vendorId) {
@@ -66,7 +67,7 @@ export default function VendorDashboardPage() {
   }
 
   if (loading) {
-    return <p className="p-6">Loading dashboard...</p>;
+    return <VendorDashboardSkeleton />;
   }
 
   if (error) {

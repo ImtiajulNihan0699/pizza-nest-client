@@ -7,6 +7,7 @@ import Image from "next/image";
 
 import { useSession } from "@/lib/auth-client";
 import { requireTokenFromClient } from "@/lib/getTokenFromClient";
+import { CustomerDashboardSkeleton } from "@/components/skeletons/RouteSkeletons";
 import {
   getCustomerOrders,
   type CustomerOrder,
@@ -59,7 +60,7 @@ export default function CustomerDashboardPage() {
   }, [isPending, customerId]);
 
   if (isPending) {
-    return <p className="p-6">Loading dashboard...</p>;
+    return <CustomerDashboardSkeleton />;
   }
 
   if (!customerId) {
@@ -67,7 +68,7 @@ export default function CustomerDashboardPage() {
   }
 
   if (loading) {
-    return <p className="p-6">Loading dashboard...</p>;
+    return <CustomerDashboardSkeleton />;
   }
 
   if (error) {
@@ -166,7 +167,7 @@ export default function CustomerDashboardPage() {
 
             <Link
               href="/menu"
-              className="mt-4 inline-block rounded-lg bg-primary px-5 py-2 text-sm font-medium text-white"
+              className="mt-4 inline-block rounded-lg bg-[#C62828] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#A91F1F]"
             >
               Browse Menu
             </Link>
@@ -246,7 +247,7 @@ export default function CustomerDashboardPage() {
 
         <Link
           href="/menu"
-          className="mt-4 inline-block rounded-lg bg-primary px-5 py-2 text-sm font-medium text-white"
+          className="mt-4 inline-block rounded-lg bg-[#C62828] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#A91F1F]"
         >
           Explore Menu
         </Link>

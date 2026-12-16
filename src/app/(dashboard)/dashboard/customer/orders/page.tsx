@@ -6,6 +6,7 @@ import Image from "next/image";
 
 import { useSession } from "@/lib/auth-client";
 import { requireTokenFromClient } from "@/lib/getTokenFromClient";
+import { CustomerOrdersSkeleton } from "@/components/skeletons/RouteSkeletons";
 import {
   getCustomerOrders,
   type CustomerOrder,
@@ -47,7 +48,7 @@ export default function MyOrdersPage() {
   }, [session, isPending]);
 
   if (isPending || loading) {
-    return <p className="p-6">Loading your orders...</p>;
+    return <CustomerOrdersSkeleton />;
   }
 
   if (error) {

@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "@/components/ui/toast";
 import { addMenuItem } from "@/lib/actions";
 import { useSession } from "@/lib/auth-client";
+import { AddItemFormSkeleton } from "@/components/skeletons/RouteSkeletons";
 
 const AddItemForm = () => {
   const router = useRouter();
@@ -150,7 +151,7 @@ const AddItemForm = () => {
   };
 
   if (isPending) {
-    return <p className="text-sm text-ink-muted">Loading...</p>;
+    return <AddItemFormSkeleton />;
   }
 
   if (!userId) {

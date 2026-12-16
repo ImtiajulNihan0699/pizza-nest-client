@@ -3,12 +3,12 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
 import { setMenuItemStatus } from "@/lib/actions";
 import { getMenuItemsForAdmin, type MenuItem } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 import { requireTokenFromClient } from "@/lib/getTokenFromClient";
+import { AdminMenuItemsSkeleton } from "@/components/skeletons/RouteSkeletons";
 
 const AdminMenuItems = () => {
   const { data: session, isPending } = useSession();
@@ -80,7 +80,7 @@ const AdminMenuItems = () => {
   };
 
   if (isPending || loading) {
-    return <Skeleton className="h-80 w-full rounded-2xl" />;
+    return <AdminMenuItemsSkeleton />;
   }
 
   if (!signedIn) {

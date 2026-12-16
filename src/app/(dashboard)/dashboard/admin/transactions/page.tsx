@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { getAdminTransactions } from "@/lib/admin";
 import { requireTokenFromClient } from "@/lib/getTokenFromClient";
+import { AdminTransactionsSkeleton } from "@/components/skeletons/RouteSkeletons";
 
 interface Transaction {
   _id: string;
@@ -46,7 +47,7 @@ export default function TransactionsPage() {
   }, []);
 
   if (loading) {
-    return <p>Loading transactions...</p>;
+    return <AdminTransactionsSkeleton />;
   }
 
   if (error) {

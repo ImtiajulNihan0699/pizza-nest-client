@@ -13,6 +13,7 @@ import {
   getMenuItemById,
   type MenuItem,
 } from "@/lib/api";
+import { MakePaymentSkeleton } from "@/components/skeletons/RouteSkeletons";
 
 const PaymentContent = () => {
   const searchParams = useSearchParams();
@@ -128,7 +129,7 @@ const PaymentContent = () => {
   };
 
   if (loading) {
-    return <p className="p-8 text-center">Loading order details...</p>;
+    return <MakePaymentSkeleton />;
   }
 
   if (error || !item) {
@@ -270,7 +271,7 @@ const PaymentContent = () => {
 
 export default function MakePaymentPage() {
   return (
-    <Suspense fallback={<p className="p-8 text-center">Loading...</p>}>
+    <Suspense fallback={<MakePaymentSkeleton />}>
       <PaymentContent />
     </Suspense>
   );

@@ -6,6 +6,7 @@ import Image from "next/image";
 
 import { useSession } from "@/lib/auth-client";
 import { requireTokenFromClient } from "@/lib/getTokenFromClient";
+import { VendorOrdersSkeleton } from "@/components/skeletons/RouteSkeletons";
 import {
   getVendorOrders,
   type CustomerOrder,
@@ -113,7 +114,7 @@ export default function VendorOrdersPage() {
   };
 
   if (isPending) {
-    return <p className="p-6">Loading customer orders...</p>;
+    return <VendorOrdersSkeleton />;
   }
 
   if (!vendorId) {
@@ -121,7 +122,7 @@ export default function VendorOrdersPage() {
   }
 
   if (loading) {
-    return <p className="p-6">Loading customer orders...</p>;
+    return <VendorOrdersSkeleton />;
   }
 
   if (error) {

@@ -13,6 +13,7 @@ import {
   type MenuItem,
   type AdminTransaction,
 } from "@/lib/api";
+import { AdminDashboardSkeleton } from "@/components/skeletons/RouteSkeletons";
 
 export default function AdminDashboardPage() {
   const { data: session, isPending } = useSession();
@@ -71,7 +72,7 @@ export default function AdminDashboardPage() {
   }, [session?.user]);
 
   if (isPending || loading) {
-    return <div className="p-6">Loading admin dashboard...</div>;
+    return <AdminDashboardSkeleton />;
   }
 
   if (!session?.user) {

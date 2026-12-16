@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/components/ui/toast";
+import { ProfileSkeleton } from "@/components/skeletons/RouteSkeletons";
 
 import { useSession, authClient } from "@/lib/auth-client";
 import { getUserProfile, updateUserProfile } from "@/lib/actions";
@@ -162,7 +163,7 @@ const ProfileSettingsPage = () => {
   };
 
   if (isPending || (session?.user && loading)) {
-    return <div className="p-6">Loading profile...</div>;
+    return <ProfileSkeleton />;
   }
 
   if (!session?.user) {

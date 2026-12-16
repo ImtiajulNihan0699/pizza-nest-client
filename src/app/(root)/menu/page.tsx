@@ -1,10 +1,11 @@
 
 import { Suspense } from "react";
 import BrowseMenu from "@/components/menu/BrowseMenu";
+import { BrowseMenuSkeleton } from "@/components/skeletons/RouteSkeletons";
 
 const MenuPage = () => {
   return (
-    <Suspense fallback={<p className="p-6">Loading menu...</p>}>
+    <Suspense fallback={<BrowseMenuSkeleton />}>
       <BrowseMenu />
     </Suspense>
   );

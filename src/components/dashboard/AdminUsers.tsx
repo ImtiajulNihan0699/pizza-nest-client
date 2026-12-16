@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
 import { getAllUsers, updateUserRole, type AdminUser } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 import { requireTokenFromClient } from "@/lib/getTokenFromClient";
+import { AdminUsersSkeleton } from "@/components/skeletons/RouteSkeletons";
 
 // The three roles the app uses. "customer" is the normal signed-up user.
 const roles = ["admin", "vendor", "customer"];
@@ -90,7 +90,7 @@ const AdminUsers = () => {
   }, [signedIn]);
 
   if (isPending || loading) {
-    return <Skeleton className="h-80 w-full rounded-2xl" />;
+    return <AdminUsersSkeleton />;
   }
 
   if (!signedIn) {

@@ -4,11 +4,12 @@ import { useEffect, useState } from "react";
 
 import AddMenuButton from "@/components/dashboard/AddMenuButton";
 import MenuItemCard from "@/components/menu/MenuItemCard";
-import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
 import { getVendorMenuItems, type MenuItem } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 import { requireTokenFromClient } from "@/lib/getTokenFromClient";
+import { MenuCardGridSkeleton } from "@/components/skeletons/PageSkeletons";
+import { VendorMenuItemsSkeleton } from "@/components/skeletons/RouteSkeletons";
 
 const VendorMenuItems = () => {
   const { data: session, isPending } = useSession();
@@ -41,7 +42,7 @@ const VendorMenuItems = () => {
   }, [userId]);
 
   if (isPending) {
-    return <p className="text-sm text-ink-muted">Loading...</p>;
+    return <VendorMenuItemsSkeleton />;
   }
 
   if (!userId) {
@@ -109,10 +110,11 @@ const VendorMenuItems = () => {
       </div>
 
       {loading && (
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          <Skeleton className="h-72 rounded-2xl" />
-          <Skeleton className="h-72 rounded-2xl" />
-          <Skeleton className="h-72 rounded-2xl" />
+        <div className="mt-8">
+          <MenuCardGridSkeleton
+            count={3}
+            className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3"
+          />
         </div>
       )}
 
